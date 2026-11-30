@@ -1,0 +1,42 @@
+/* ============================= */
+/* карта на странце поиска */
+
+.mapContainer {
+  position: relative;
+  min-height: 596px;
+  max-height: 612px;
+  overflow: hidden;
+  transition:
+    width 0.25s ease,
+    height 0.25s ease;
+}
+
+.splitView {
+  width: 100%;
+  max-width: 650px;
+  height: 612px;
+  flex-shrink: 0;
+}
+
+.fullView {
+  width: 100%;
+  max-width: 1110px;
+  height: 596px;
+  flex-shrink: 0;
+}
+
+.mapCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+.mapFallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* ============================= */

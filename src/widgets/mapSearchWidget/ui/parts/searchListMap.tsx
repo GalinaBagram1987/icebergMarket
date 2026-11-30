@@ -1,10 +1,10 @@
 'use client';
 
-import { useRef } from 'react';
 import { useOpenFreeMapList } from '@/shared/lib/mapHooks/useOpenFreeMapList';
 import type { MapPointOpenFreeMap } from '@/shared/lib';
 import { Spinner } from '@/shared/ui/LoadingRender/spinner';
 import styles from './parts.module.css';
+import { cn } from '@/shared/lib';
 
 /**
  * Тип копмонента карта на странце поиска
@@ -32,7 +32,7 @@ export const SearchMapList = ({ points, activePointId = null, isSplitView, onPoi
   });
 
   return (
-    <div className={`${styles.mapContainer} ${isSplitView ? styles.splitView : styles.fullView}`}>
+    <div className={cn(styles.mapContainer, isSplitView ? styles.splitView : styles.fullView)}>
       <div ref={mapRef} className={styles.mapCanvas} style={{ visibility: isLoaded ? 'visible' : 'hidden' }} />
 
       {!isLoaded && (
