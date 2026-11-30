@@ -50,7 +50,8 @@ export type MapSearchWidgetProps = {
 //     author_image: string;
 //     attributes: BackendAttributes;
 //     views: number | string;
-//     address: string | null; // in this string back return "city/street/house"
+//     address: `${string}/${string}/${string}` | string | null; // in this string back return "city/street/house"
+//     coordinates: [number, number]; // back returns long / lat
 //   }[];
 // };
 
@@ -75,6 +76,7 @@ export type MapSearchWidgetProps = {
 //       street: string;
 //       house: string;
 //     };
+//     coordinates: [number, number]; // back returns long / lat
 //   };
 //   attributes: any[];
 //   description: string;
@@ -95,4 +97,5 @@ export type MapSearchWidgetProps = {
 //     street: string;
 //     house: string;
 //   };
+//   coordinates: [number, number]; // back returns long / lat
 // };
