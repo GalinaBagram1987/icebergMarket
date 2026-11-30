@@ -40,3 +40,34 @@
 }
 
 /* ============================= */
+/* Стили для эелемента показать списком */
+
+.burgerButton {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  margin-bottom: 36px;
+  margin-left: 5px;
+}
+
+.burgerElement {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  margin-left: 10px;
+}
+
+.burgerLine {
+  width: 20px;
+  height: 3px;
+  color: var(--bg-dark);
+}
+
+.burgerText {
+  font-family: var(--font-main);
+  color: var(--text-black);
+  font-size: 16px;
+  line-height: 1;
+}

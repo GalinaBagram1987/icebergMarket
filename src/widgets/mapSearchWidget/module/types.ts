@@ -23,6 +23,7 @@ export type MapSearchWidgetProps = {
   onCloseMap?: () => void;
 
   className?: string;
+  t: (key: string, options?: Record<string, any>) => string;
 };
 
 // export type SearchGetResponse = {
