@@ -5,9 +5,11 @@ import type { MapDrawerState, MapSearchWidgetProps } from '../module/types';
 import { catalogRequest } from '@/shared/api/apiMethods/catalog';
 import type { PostDetailResponse } from '@/shared/api/apiMethods/catalog';
 import styles from './mapSearchCollector.module.css';
-import type { MapPointItem, UseYandexMapListProps } from '@/shared/lib';
-import { getCoordinatesByAddress } from '@/shared/lib';
-import { useYandexMapList } from '@/shared/lib';
+import type { MapPointItem } from '@/shared/lib';
+
+import { useOpenFreeMapList } from '@/shared/lib/mapHooks/useOpenFreeMapList';
+import { ShowListButton } from './parts/showListButton';
+import { SearchMapList } from './parts/searchListMap';
 
 /**
  * Виджет результата поиска по карте
@@ -29,50 +31,10 @@ export const MapSearchWidget = ({ initialSearchData, onCloseMap, className }: Ma
 
   useEffect(() => {}, [initialSearchData.posts]);
 
-  useEffect(() => {
-    let isCancelled = false;
-
-    const loadPoints = async () => {
-      const postsWithAddress = (initialSearchData.posts ?? []).filter((post): post is typeof post & { address: string } => Boolean(post.address?.trim()));
-
-      if (postsWithAddress.length === 0) {
-        setMapPoints([]);
-        return;
-      }
-
-      const results = await Promise.all(
-        postsWithAddress.map(async (post): Promise<MapPointItem | null> => {
-          try {
-            const cleanAddress = post.address.replace(/\//g, ', ');
-            const coordinates = await getCoordinatesByAddress(cleanAddress);
-            return { id: post.id, coordinates };
-          } catch {
-            return null;
-          }
-        }),
-      );
-
-      if (!isCancelled) {
-        setMapPoints(results.filter((item): item is MapPointItem => item !== null));
-      }
-    };
-
-    loadPoints();
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [initialSearchData.posts]);
-
-  // деструктурируем пары [id, address], запоминаем
-  const rawAddressPairs = useMemo(() => {
-    const { posts = [] } = initialSearchData;
-    return posts.filter((post): post is typeof post & { address: string } => Boolean(post.address?.trim())).map((post) => [post.id, post.address] as const);
-  }, [initialSearchData]);
-
-  const coordinateAdressPair = rawAddressPairs.map((pair) => {
-    const [id, address] = pair;
-    const coordinates = getCoordinatesByAddress(address);
-    return [id, coordinates];
-  });
+  return (
+    <div className={styles.mapWidgetWrapper}>
+      <ShowListButton />
+      <SearchMapList />
+    </div>
+  );
 };

@@ -1,0 +1,29 @@
+.mapWidgetWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  margin: 22px 0 26px 60px;
+  gap: 36px;
+  width: 100%;
+  max-width: 1300px;
+}
+
+.mapAndContentWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+
+  gap: 11px;
+  width: 100%;
+  max-width: 1294px;
+}
+
+/* Правая панель со списком (3Б) или детальной карточкой (3В) */
+.righthSide {
+  flex: 1;
+  min-width: 0; /* защищает от распирания длинным текстом внутри карточек */
+  max-height: 612px; /* равна высоте карты в режиме splitView */
+  overflow-y: auto; /* вертикальный скролл списка товаров внутри панели */
+}
