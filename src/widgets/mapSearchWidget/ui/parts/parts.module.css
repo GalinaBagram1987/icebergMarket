@@ -48,20 +48,34 @@
   justify-content: start;
   align-items: center;
   margin-left: 5px;
+  height: 17px;
+  width: 156px;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.burgerButton:hover {
+  background-color: transparent;
+  border: none;
 }
 
 .burgerElement {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-left: 10px;
+  margin-right: 10px;
+  width: 20px;
+  gap: 3px;
 }
 
 .burgerLine {
   width: 20px;
   height: 3px;
-  color: var(--bg-dark);
+  background-color: var(--bg-dark);
+  border-radius: 1px;
 }
 
 .burgerText {

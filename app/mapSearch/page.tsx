@@ -1,4 +1,4 @@
-import { SearchMapPageCollector } from '@/_pages/searchMapPageCollector';
+import { SearchMapPageCollector } from '@/_pages/DELETEsearchMapPageCollector';
 import { catalogRequest } from '@/shared/api/apiMethods/catalog';
 import { Suspense } from 'react';
 
