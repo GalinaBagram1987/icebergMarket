@@ -9,6 +9,8 @@ import { useOpenFreeMapList } from '@/shared/lib/mapHooks/useOpenFreeMapList';
 import { ShowListButton } from './parts/showListButton';
 import { SearchMapList } from './parts/searchListMap';
 import styles from './mapSearchWidget.module.css';
+import { normalizedPostItem } from '@/shared/lib';
+import { MapPostList } from '@/entities/posts';
 
 /**
  * Виджет результата поиска по карте
@@ -46,6 +48,8 @@ export const MapSearchWidget = ({ initialSearchData, onCloseMap }: MapSearchWidg
     setDrawerState((prev) => (prev.mode === 'map' || prev.mode === 'product' ? { mode: 'list' } : { mode: 'map' }));
   };
 
+  const normalizedPosts = useMemo(() => (initialSearchData.posts ?? []).map((post) => normalizedPostItem(post)), [initialSearchData.posts]);
+
   return (
     <div className={styles.mapWidgetWrapper}>
       <ShowListButton onClick={handleToggleList} isActive={drawerState.mode === 'map'} />
@@ -57,7 +61,16 @@ export const MapSearchWidget = ({ initialSearchData, onCloseMap }: MapSearchWidg
         {isSplitView && (
           <aside className={styles.sidePanel}>
             {/* рендер список товаров */}
-            {drawerState.mode === 'list' && <div>список товара</div>}
+            {drawerState.mode === 'list' && (
+              <div className={styles.rightBock}>
+                <MapPostList
+                  postsData={{
+                    count: initialSearchData.count,
+                    posts: normalizedPosts,
+                  }}
+                />
+              </div>
+            )}
 
             {/* Состояние В, карта и продукт */}
             {drawerState.mode === 'product' && <div>ID товара</div>}

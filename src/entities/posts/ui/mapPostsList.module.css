@@ -1,0 +1,30 @@
+.ulStyle {
+  margin-top: 15px;
+  margin-bottom: 54px;
+  list-style: none; /* убирает маркеры */
+  list-style-type: none; /* на случай, если list-style не сработал */
+}
+
+.liStyle {
+  margin-bottom: 20px;
+  list-style: none;
+  display: flex;
+}
+
+.linkWrapper {
+  display: flex;
+  flex-direction: column;
+  width: 633px;
+  height: 150px;
+  text-decoration: none;
+  color: inherit;
+
+  outline: 2px solid transparent;
+}
+
+.linkWrapper:hover {
+  text-decoration: none;
+  color: inherit;
+  outline: 2px solid var(--bg-border-hover);
+  cursor: pointer;
+}

@@ -2,10 +2,10 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  justify-content: center;
+  justify-content: start;
   margin: 22px 0 26px 0;
   gap: 36px;
-  width: 100%;
+  width: min(1300px, calc(100vw - 32px));
   max-width: 1300px;
 }
 
@@ -26,4 +26,10 @@
   min-width: 0; /* защищает от распирания длинным текстом внутри карточек */
   max-height: 612px; /* равна высоте карты в режиме splitView */
   overflow-y: auto; /* вертикальный скролл списка товаров внутри панели */
+}
+
+.rightBock {
+  width: 633px;
+  height: 609px;
+  overflow-x: auto;
 }
