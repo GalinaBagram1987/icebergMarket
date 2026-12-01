@@ -1,16 +1,21 @@
 'use client';
 import { useTranslations } from 'next-intl';
+import { usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import styles from './mapLink.module.css';
 
-export type MapLinkProps = {
-  path: string;
-};
-
-export const MapLink = ({ path }: MapLinkProps) => {
+export const MapLink = () => {
+  const pathName = usePathname();
+  const searchParams = useSearchParams();
   const t = useTranslations('icebergMarket'); // Хук для клиента
+  // все текущие параметры url + ставим map
+  const params = new URLSearchParams(searchParams.toString());
+  params.set('view', 'map');
+
+  const href = `${pathName}?${params.toString()}`;
+
   return (
-    <Link href={`/mapSearch/${path}`} className={styles.link} role="button">
+    <Link href={href} className={styles.link} role="button">
       {/* SVG Иконка карта со складкой */}
       <svg className={styles.icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />

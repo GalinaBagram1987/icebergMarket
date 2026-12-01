@@ -7,6 +7,7 @@ import { MapLink } from '@/shared/ui/mapLink';
 import { PostList } from '@/entities/posts';
 import { CategoryFilterBadges } from '@/widgets/categoryFilterBadges';
 import { normalizedPostItem } from '@/shared/lib';
+import { MapSearchWidget } from '@/widgets/mapSearchWidget';
 
 /**
  * Сборка страницы поиска
@@ -17,6 +18,10 @@ export const SearchPageCollector = ({ path, searchParams, initialSearchData, t }
   // Проверяем, есть ли товары в ответе бэкенда
   const hasPosts = normalizedPosts && normalizedPosts.length > 0;
   const searchQuery = searchParams.q || '';
+
+  // Проверяем, включен ли режим карты в URL (?view=map)
+  const isMapView = searchParams.view === 'map';
+
   return (
     <div className="containerContent">
       <Suspense fallback={null}>
@@ -26,16 +31,20 @@ export const SearchPageCollector = ({ path, searchParams, initialSearchData, t }
       </Suspense>
 
       {hasPosts ? (
-        <>
-          {/* Сетка с товарами и сортировкой */}
-          <div className="l-sortAndMapWrapper">
-            <SortPost />
-            <MapLink path={path} />
-          </div>
-          <Suspense fallback={<div className="noDataP">{t('postsList.fallback')}</div>}>
-            <PostList postsData={{ posts: normalizedPosts }} />
-          </Suspense>
-        </>
+        isMapView ? (
+          <MapSearchWidget initialSearchData={initialSearchData} />
+        ) : (
+          <>
+            {/* Сетка с товарами и сортировкой */}
+            <div className="l-sortAndMapWrapper">
+              <SortPost />
+              <MapLink />
+            </div>
+            <Suspense fallback={<div className="noDataP">{t('postsList.fallback')}</div>}>
+              <PostList postsData={{ posts: normalizedPosts }} />
+            </Suspense>
+          </>
+        )
       ) : (
         /* Информационная заглушка, если товаров нет */
         <div className="emptySearchState">

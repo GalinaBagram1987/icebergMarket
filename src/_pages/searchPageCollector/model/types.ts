@@ -16,6 +16,7 @@ export type SearchPageCollectorRawSearchParams = {
   sort?: string;
   page?: string;
   categoryPath?: string;
+  view?: string;
 };
 
 /**

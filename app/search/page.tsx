@@ -21,6 +21,7 @@ type SearchPageAppProps = {
     onlyWithPhoto?: string;
     sort?: string;
     page?: string;
+    view?: string;
   }>;
 };
 

@@ -4,12 +4,11 @@ import { useState, useEffect, useMemo } from 'react';
 import type { MapDrawerState, MapSearchWidgetProps } from '../module/types';
 import { catalogRequest } from '@/shared/api/apiMethods/catalog';
 import type { PostDetailResponse } from '@/shared/api/apiMethods/catalog';
-import styles from './mapSearchCollector.module.css';
 import type { MapPointOpenFreeMap } from '@/shared/lib';
-
 import { useOpenFreeMapList } from '@/shared/lib/mapHooks/useOpenFreeMapList';
 import { ShowListButton } from './parts/showListButton';
 import { SearchMapList } from './parts/searchListMap';
+import styles from './mapSearchWidget.module.css';
 
 /**
  * Виджет результата поиска по карте
@@ -21,7 +20,7 @@ import { SearchMapList } from './parts/searchListMap';
  * пути и начальный интерфейс имеет как у страницы-родителя
  */
 
-export const MapSearchWidget = ({ initialSearchData, onCloseMap, className }: MapSearchWidgetProps) => {
+export const MapSearchWidget = ({ initialSearchData, onCloseMap }: MapSearchWidgetProps) => {
   // Режим отрисовки карты
   const [drawerState, setDrawerState] = useState<MapDrawerState>({ mode: 'map' });
   // Стейт для Состояния В (детальный товар по клику на точку)
@@ -56,9 +55,15 @@ export const MapSearchWidget = ({ initialSearchData, onCloseMap, className }: Ma
         <SearchMapList points={mapPoints} activePointId={activePointId} isSplitView={isSplitView} onPointClick={(id) => setDrawerState({ mode: 'product', productId: id })} onMapClick={() => setDrawerState({ mode: 'map' })} />
         {/* состояние Б, карта и список */}
         {isSplitView && (
-          
+          <aside className={styles.sidePanel}>
+            {/* рендер список товаров */}
+            {drawerState.mode === 'list' && <div>список товара</div>}
+
+            {/* рендер карточка товара*/}
+          </aside>
         )}
         {/* Состояние В, карта и продукт */}
+        {drawerState.mode === 'product' && <div>ID товара</div>}
       </div>
     </div>
   );
