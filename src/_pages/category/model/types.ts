@@ -34,6 +34,7 @@ export type CategoryPageProps = {
     onlyWithPhoto?: string;
     sort?: string;
     page?: string;
+    view?: string;
   };
   t: (key: string) => string;
 };

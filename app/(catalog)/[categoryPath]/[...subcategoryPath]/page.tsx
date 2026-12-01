@@ -39,6 +39,7 @@ type SubCategoryPageAppProps = {
 
     // Пагинация
     page?: string;
+    view?: string;
   }>;
 };
 

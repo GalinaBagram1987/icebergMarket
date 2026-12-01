@@ -36,6 +36,7 @@ type CategoryPageAppProps = {
 
     // Пагинация
     page?: string;
+    view?: string;
   }>;
 };
 

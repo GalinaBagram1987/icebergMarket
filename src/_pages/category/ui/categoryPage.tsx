@@ -32,7 +32,7 @@ export const CategoryPage = ({ path, categoryData, postsData, searchParams, t }:
       </Suspense>
       <div className="l-sortAndMapWrapper">
         <SortPost />
-        <MapLink path={path} />
+        <MapLink />
       </div>
 
       <Suspense fallback={<div>{t('postsList.fallback')}</div>}>

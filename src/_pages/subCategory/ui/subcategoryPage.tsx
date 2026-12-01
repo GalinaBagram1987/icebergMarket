@@ -8,6 +8,7 @@ import { PostList } from '@/entities/posts';
 import { SortPost } from '@/features/sortPosts';
 import { FilterPanel } from '@/features/filterPanel';
 import { normalizedPostItem } from '@/shared/lib';
+import { MapSearchWidget } from '@/widgets/mapSearchWidget';
 
 /**
  * Страница подкатегории типовая
@@ -26,6 +27,9 @@ export const SubcategoryPage = ({ path, subcategoryData, postsData, searchParams
   // Создаем нормализованный массив постов прямо в компоненте страницы
   const normalizedPosts = postsData?.posts?.map((post) => normalizedPostItem(post)) || [];
 
+  // Проверяем, включен ли режим карты в URL (?view=map)
+  const isMapView = searchParams.view === 'map';
+
   return (
     <div className="containerContent">
       <SubcategoryBreadcrumbs currentCategory={subcategoryData.category} parentCategory={subcategoryData.category} />
@@ -35,19 +39,24 @@ export const SubcategoryPage = ({ path, subcategoryData, postsData, searchParams
 
       <FilterPanel />
 
-      <div className="l-sortAndMapWrapper">
-        <SortPost />
-        <MapLink path={path} />
-      </div>
-
       <Suspense fallback={<div className="noDataP">{t('postsList.fallback')}</div>}>
         {postsData && normalizedPosts.length > 0 ? (
-          <PostList
-            postsData={{
-              count: postsData.count || 0,
-              posts: normalizedPosts,
-            }}
-          />
+          isMapView ? (
+            <MapSearchWidget initialSearchData={postsData} />
+          ) : (
+            <>
+              <div className="l-sortAndMapWrapper">
+                <SortPost />
+                <MapLink />
+              </div>
+              <PostList
+                postsData={{
+                  count: postsData.count || 0,
+                  posts: normalizedPosts,
+                }}
+              />
+            </>
+          )
         ) : (
           <div>
             <p className="noDataP">{t('postsList.textWarOne')}</p>
