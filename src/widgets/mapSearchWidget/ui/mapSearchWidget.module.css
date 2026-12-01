@@ -3,7 +3,7 @@
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
-  margin: 22px 0 26px 60px;
+  margin: 22px 0 26px 0;
   gap: 36px;
   width: 100%;
   max-width: 1300px;

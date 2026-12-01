@@ -43,7 +43,7 @@ export const MapSearchWidget = ({ initialSearchData, onCloseMap }: MapSearchWidg
 
   // Переключение кнопки «Показать списком» (3А <-> 3Б)
   const handleToggleList = () => {
-    setDrawerState((prev) => (prev.mode === 'list' ? { mode: 'map' } : { mode: 'list' }));
+    setDrawerState((prev) => (prev.mode === 'map' || prev.mode === 'product' ? { mode: 'list' } : { mode: 'map' }));
   };
 
   return (
@@ -59,11 +59,10 @@ export const MapSearchWidget = ({ initialSearchData, onCloseMap }: MapSearchWidg
             {/* рендер список товаров */}
             {drawerState.mode === 'list' && <div>список товара</div>}
 
-            {/* рендер карточка товара*/}
+            {/* Состояние В, карта и продукт */}
+            {drawerState.mode === 'product' && <div>ID товара</div>}
           </aside>
         )}
-        {/* Состояние В, карта и продукт */}
-        {drawerState.mode === 'product' && <div>ID товара</div>}
       </div>
     </div>
   );
