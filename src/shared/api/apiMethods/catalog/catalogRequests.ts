@@ -205,9 +205,10 @@ export const catalogRequest = {
     if (useStub) {
       // 1. Моки строго по типу SearchGetResponse['posts']
       const ALL_MOCK_POSTS: SearchGetResponse['posts'] = [
+        // === ТОЧКА 1: 3 товара в одном магазине (проверка Экрана 3Б — список) ===
         {
           id: 'mock_avto_1',
-          title: 'Дверь передняя правая',
+          title: 'Дверь передняя правая Chery Tiggo 7',
           price: 15000,
           title_image: '/mockImg/1(1).png',
           category_id: 40,
@@ -215,12 +216,46 @@ export const catalogRequest = {
           author_name: 'АвтоРазбор НСК',
           author_image: '/images/avatar-placeholder.jpg',
           attributes: {},
-          date: '1718234800', // строка
+          date: '1718234800',
           views: 45,
-          description: 'Оригинальная передняя правая дверь в отличном состоянии. Без вмятин и глубоких царапин. Подходит для моделей 2019-2023 годов.',
+          description: 'Оригинальная передняя правая дверь в отличном состоянии. Без вмятин и глубоких царапин.',
           address: 'Сочи/ул. Навагинская/7',
           coordinates: [39.7231, 43.5855], // [long, lat]
         },
+        {
+          id: 'mock_avto_1_2',
+          title: 'Дверь задняя левая Chery Tiggo 7',
+          price: 13500,
+          title_image: '/mockImg/1(2).png',
+          category_id: 40,
+          author_id: 'user_1',
+          author_name: 'АвтоРазбор НСК',
+          author_image: '/images/avatar-placeholder.jpg',
+          attributes: {},
+          date: '1718239000',
+          views: 31,
+          description: 'Задняя левая дверь в сборе со стеклом. Цвет серебристый.',
+          address: 'Сочи/ул. Навагинская/7',
+          coordinates: [39.7231, 43.5855], // те же координаты — склеятся в одну точку
+        },
+        {
+          id: 'mock_avto_1_3',
+          title: 'Крыло переднее правое Chery Tiggo 7',
+          price: 7200,
+          title_image: '/mockImg/1(3).png',
+          category_id: 40,
+          author_id: 'user_1',
+          author_name: 'АвтоРазбор НСК',
+          author_image: '/images/avatar-placeholder.jpg',
+          attributes: {},
+          date: '1718242000',
+          views: 19,
+          description: 'Оригинальное крыло без коррозии, все крепления на месте.',
+          address: 'Сочи/ул. Навагинская/7',
+          coordinates: [39.7231, 43.5855], // те же координаты — склеятся в одну точку
+        },
+
+        // === ТОЧКА 2: 1 товар в магазине (проверка Экрана 3В — сразу карточка) ===
         {
           id: 'mock_avto_2',
           title: 'Бампер передний',
@@ -237,6 +272,8 @@ export const catalogRequest = {
           address: 'Сочи/ул. Транспортная/28',
           coordinates: [39.7542, 43.5912], // [long, lat]
         },
+
+        // === ТОЧКА 3: 2 товара в подкатегории Шины и диски (проверка подкатегории) ===
         {
           id: 'mock_shiny_1',
           title: 'Летние шины Michelin Primacy 4',
@@ -252,6 +289,22 @@ export const catalogRequest = {
           description: 'Комплект премиальных летних шин. Износ минимальный (один сезон). Отличное сцепление как на сухом, так и на мокром асфальте.',
           address: 'Сочи/ул. Ленина/112',
           coordinates: [39.9185, 43.4352], // [long, lat]
+        },
+        {
+          id: 'mock_shiny_2',
+          title: 'Литые диски R17 5x114.3',
+          price: 26000,
+          title_image: '/mockImg/1(1).png',
+          category_id: 41,
+          author_id: 'user_3',
+          author_name: 'Шинный Центр',
+          author_image: '/images/avatar-placeholder.jpg',
+          attributes: { size: 'R17' },
+          date: '1718412000',
+          views: 98,
+          description: 'Ровные диски без сварки и трещин, проверены на станке.',
+          address: 'Сочи/ул. Ленина/112',
+          coordinates: [39.9185, 43.4352], // те же координаты — 2 товара в одной точке
         },
       ];
 
@@ -464,7 +517,6 @@ export const catalogRequest = {
       console.log('[MOCK GET DETAIL] Возвращаем карточку товара для ID:', body.post_id);
 
       // Мок-данные строго по типу PostDetailResponse
-      // Мок-данные строго по типу PostDetailResponse
       const mockPostDetail: PostDetailResponse = {
         post_id: body.post_id,
         views: 125,
@@ -486,7 +538,7 @@ export const catalogRequest = {
             street: 'ул. Станционная',
             house: '30А',
           },
-          coordinates: [39.7231, 43.5855], // [long, lat]
+          coordinates: [82.9204, 55.0302], // [long, lat] Новосибирск
         },
         attributes: [
           { key: 'Состояние', value: 'Б/у' },
@@ -511,7 +563,7 @@ export const catalogRequest = {
           street: 'ул. Станционная',
           house: '30А',
         },
-        coordinates: [39.7231, 43.5855], // [long, lat]
+        coordinates: [82.9204, 55.0302], // [long, lat] Новосибирск
       };
 
       return mockPostDetail;

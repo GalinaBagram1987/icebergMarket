@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import type { MapDrawerState, MapSearchWidgetProps } from '../module/types';
 import { catalogRequest } from '@/shared/api/apiMethods/catalog';
 import type { PostDetailResponse } from '@/shared/api/apiMethods/catalog';
@@ -23,6 +24,9 @@ import { MapPostList } from '@/entities/posts';
  */
 
 export const MapSearchWidget = ({ initialSearchData, onCloseMap }: MapSearchWidgetProps) => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   // Режим отрисовки карты
   const [drawerState, setDrawerState] = useState<MapDrawerState>({ mode: 'map' });
   // Стейт для Состояния В (детальный товар по клику на точку)
@@ -45,7 +49,10 @@ export const MapSearchWidget = ({ initialSearchData, onCloseMap }: MapSearchWidg
 
   // Переключение кнопки «Показать списком» (3А <-> 3Б)
   const handleToggleList = () => {
-    setDrawerState((prev) => (prev.mode === 'map' || prev.mode === 'product' ? { mode: 'list' } : { mode: 'map' }));
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('view'); // убираем ?view=map, возвращаемся к обычному списку
+    const queryString = params.toString();
+    router.push(queryString ? `${pathname}?${queryString}` : pathname);
   };
 
   const normalizedPosts = useMemo(() => (initialSearchData.posts ?? []).map((post) => normalizedPostItem(post)), [initialSearchData.posts]);

@@ -13,11 +13,11 @@
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  justify-content: center;
+  justify-content: stretch;
 
   gap: 11px;
   width: 100%;
-  max-width: 1294px;
+  max-width: 1300px;
 }
 
 /* Правая панель со списком (3Б) или детальной карточкой (3В) */
