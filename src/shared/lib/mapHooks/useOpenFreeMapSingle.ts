@@ -39,8 +39,10 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
     const initMap = async () => {
       try {
         const maplibregl = await import('maplibre-gl');
-
         if (cancelled || !mapRef.current || mapInstanceRef.current) return;
+
+        // set worker
+        maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
 
         const targetCenter = validCoords ?? SOCHI_CENTER;
         //https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?

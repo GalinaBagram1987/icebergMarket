@@ -28,7 +28,7 @@ const MapModalInner = ({ onClose, coordinates, error }: Omit<MapModalProps, 'isO
           <FaTimes />
         </button>
 
-        <div ref={mapRef} className={styles.mapContainer} style={{ visibility: coordinates && !error ? 'visible' : 'hidden' }} />
+        <div ref={mapRef} className={styles.mapContainer} />
 
         {error && <div className={styles.loader}>{error}</div>}
         {!error && !coordinates && (

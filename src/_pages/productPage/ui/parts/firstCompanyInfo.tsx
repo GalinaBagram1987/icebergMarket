@@ -4,8 +4,6 @@ import { useTranslations } from 'next-intl';
 import { useState, useRef, useEffect } from 'react';
 import { ShowButtonPhone } from '@/features/showPhoneButton';
 import styles from './firstCompanyInfo.module.css';
-import { buildAddressForMap } from '@/shared/lib';
-import { getCoordinatesByAddress } from '@/shared/lib';
 import { MapModalSingle } from '@/shared/lib';
 
 /**
@@ -19,6 +17,7 @@ export type FirstCompanyInfoProps = {
     house?: string;
   };
   telephone: string;
+  coordinates?: [number, number]; // [longitude, latitude] - for maplibre
   onMapClick?: () => void;
   className?: string;
 };
@@ -27,7 +26,7 @@ export type FirstCompanyInfoProps = {
  * Первый инфо блок о компании на странице товара
  */
 
-export const FirstCompanyInfo = ({ productSeller, address, telephone, onMapClick }: FirstCompanyInfoProps) => {
+export const FirstCompanyInfo = ({ productSeller, address, telephone, coordinates, onMapClick }: FirstCompanyInfoProps) => {
   const t = useTranslations('icebergMarket');
 
   const seller = productSeller;
@@ -35,23 +34,10 @@ export const FirstCompanyInfo = ({ productSeller, address, telephone, onMapClick
   const street = [address?.street, address?.house].filter(Boolean).join(' ');
   const phone = telephone;
 
-  const fullAddress = buildAddressForMap(address);
-
   const [openMap, setIsOpenMap] = useState<boolean>(false);
-  const [coords, setCoords] = useState<[number, number] | null>(null);
-  const [mapError, setMapError] = useState<string | null>(null);
 
   const handleOpenMap = async () => {
     setIsOpenMap(true);
-    if (coords || !fullAddress) return;
-    try {
-      setMapError(null);
-      const yandexCoords = await getCoordinatesByAddress(fullAddress);
-      setCoords(yandexCoords);
-    } catch (error) {
-      console.error('Ошибка геокодирования:', error);
-      setMapError('Не удалось определить координаты по адресу');
-    }
   };
   const handleCloseMap = () => setIsOpenMap(false);
 
@@ -77,7 +63,7 @@ export const FirstCompanyInfo = ({ productSeller, address, telephone, onMapClick
       {/* 
         Рендерим модалку ТОЛЬКО когда openMap === true.
       */}
-      {openMap && <MapModalSingle isOpen={openMap} onClose={handleCloseMap} coordinates={coords} error={mapError} />}
+      {openMap && <MapModalSingle isOpen={openMap} onClose={handleCloseMap} coordinates={coordinates ?? null} />}
     </div>
   );
 };
