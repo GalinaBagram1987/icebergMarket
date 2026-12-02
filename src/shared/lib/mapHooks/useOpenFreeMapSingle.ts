@@ -129,5 +129,23 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
     };
   }, []);
 
+  useEffect(() => {
+    if (typeof lng !== 'number' || typeof lat !== 'number') return;
+    if (!mapInstanceRef.current || !markerRef.current) return;
+
+    markerRef.current.setLngLat([lng, lat]);
+
+    // Небольшая задержка, чтобы resize успел сработать
+    const timer = setTimeout(() => {
+      mapInstanceRef.current?.flyTo({
+        center: [lng, lat],
+        zoom: 15,
+        duration: 800,
+      });
+    }, 200);
+
+    return () => clearTimeout(timer);
+  }, [lng, lat]);
+
   return { mapRef, isLoaded };
 };
