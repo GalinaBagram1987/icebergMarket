@@ -8,12 +8,28 @@ const SOCHI_CENTER: [number, number] = [39.7257, 43.5855]; // long , lat
 const MARKER_COLOR = '#1E88E5';
 const CARTO_KEY = 'cb1_5gxk_1_06a11b6e65f6fd8933d0b22d';
 
+const isValidCoordinates = (coords: any): coords is [number, number] => {
+  if (!Array.isArray(coords) || coords.length !== 2) return false;
+
+  const [lng, lat] = coords;
+
+  // Долгота от -180 до 180, Широта от -90 до 90
+  return typeof lng === 'number' && typeof lat === 'number' && lng >= -180 && lng <= 180 && lat >= -90 && lat <= 90;
+};
+/**
+ * Хук карты одиночной
+ */
+
 export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapSingleParams) => {
   const mapRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<MapLibre.Map | null>(null);
   const markerRef = useRef<MapLibre.Marker | null>(null);
   const observerRef = useRef<ResizeObserver | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+
+  const validCoords = isValidCoordinates(coordinates) ? coordinates : null;
+  const lng = validCoords?.[0];
+  const lat = validCoords?.[1];
 
   useEffect(() => {
     if (!mapRef.current || mapInstanceRef.current) return;
@@ -26,7 +42,7 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
 
         if (cancelled || !mapRef.current || mapInstanceRef.current) return;
 
-        const targetCenter = coordinates ?? SOCHI_CENTER;
+        const targetCenter = validCoords ?? SOCHI_CENTER;
         //https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?
 
         const tileHost = ['basemaps', 'cartocdn', 'com'].join('.');
@@ -88,6 +104,19 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [coordinates?.[0], coordinates?.[1]]);
 
+  // Обновляем маркер и центр только при получении ВАЛИДНЫХ чисел lng/lat
+  useEffect(() => {
+    if (typeof lng !== 'number' || typeof lat !== 'number') return;
+    if (!mapInstanceRef.current || !markerRef.current) return;
+
+    markerRef.current.setLngLat([lng, lat]);
+    mapInstanceRef.current.flyTo({
+      center: [lng, lat],
+      zoom: 14, // ваш текущий zoom
+      duration: 800, // плавная анимация
+    });
+  }, [lng, lat]);
+  // очистка при размонтироании
   useEffect(() => {
     return () => {
       observerRef.current?.disconnect();
@@ -96,6 +125,7 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
       markerRef.current = null;
       mapInstanceRef.current?.remove();
       mapInstanceRef.current = null;
+      setIsLoaded(false);
     };
   }, []);
 

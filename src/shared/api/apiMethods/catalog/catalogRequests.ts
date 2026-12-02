@@ -205,20 +205,20 @@ export const catalogRequest = {
     if (useStub) {
       // 1. Моки строго по типу SearchGetResponse['posts']
       const ALL_MOCK_POSTS: SearchGetResponse['posts'] = [
-        // === ТОЧКА 1: 3 товара в одном магазине (проверка Экрана 3Б — список) ===
+        // === СОЧИ: Точка 1 (Навагинская 7) — 3 товара (проверка Экрана 3Б — список) ===
         {
           id: 'mock_avto_1',
           title: 'Дверь передняя правая Chery Tiggo 7',
           price: 15000,
           title_image: '/mockImg/1(1).png',
           category_id: 40,
-          author_id: 'user_1',
-          author_name: 'АвтоРазбор НСК',
+          author_id: 'user_sochi_1',
+          author_name: 'АвтоРазбор Сочи',
           author_image: '/images/avatar-placeholder.jpg',
           attributes: {},
           date: '1718234800',
           views: 45,
-          description: 'Оригинальная передняя правая дверь в отличном состоянии. Без вмятин и глубоких царапин.',
+          description: 'Оригинальная передняя правая дверь в отличном состоянии.',
           address: 'Сочи/ул. Навагинская/7',
           coordinates: [39.7231, 43.5855], // [long, lat]
         },
@@ -228,15 +228,15 @@ export const catalogRequest = {
           price: 13500,
           title_image: '/mockImg/1(2).png',
           category_id: 40,
-          author_id: 'user_1',
-          author_name: 'АвтоРазбор НСК',
+          author_id: 'user_sochi_1',
+          author_name: 'АвтоРазбор Сочи',
           author_image: '/images/avatar-placeholder.jpg',
           attributes: {},
           date: '1718239000',
           views: 31,
-          description: 'Задняя левая дверь в сборе со стеклом. Цвет серебристый.',
+          description: 'Задняя левая дверь в сборе со стеклом.',
           address: 'Сочи/ул. Навагинская/7',
-          coordinates: [39.7231, 43.5855], // те же координаты — склеятся в одну точку
+          coordinates: [39.7231, 43.5855], // те же координаты
         },
         {
           id: 'mock_avto_1_3',
@@ -244,71 +244,71 @@ export const catalogRequest = {
           price: 7200,
           title_image: '/mockImg/1(3).png',
           category_id: 40,
-          author_id: 'user_1',
-          author_name: 'АвтоРазбор НСК',
+          author_id: 'user_sochi_1',
+          author_name: 'АвтоРазбор Сочи',
           author_image: '/images/avatar-placeholder.jpg',
           attributes: {},
           date: '1718242000',
           views: 19,
-          description: 'Оригинальное крыло без коррозии, все крепления на месте.',
+          description: 'Оригинальное крыло без коррозии.',
           address: 'Сочи/ул. Навагинская/7',
-          coordinates: [39.7231, 43.5855], // те же координаты — склеятся в одну точку
+          coordinates: [39.7231, 43.5855], // те же координаты
         },
 
-        // === ТОЧКА 2: 1 товар в магазине (проверка Экрана 3В — сразу карточка) ===
+        // === СОЧИ: Точка 2 (Транспортная 28) — 1 товар (проверка Экрана 3В — сразу карточка) ===
         {
           id: 'mock_avto_2',
           title: 'Бампер передний',
           price: 8500,
           title_image: '/mockImg/1(2).png',
           category_id: 40,
-          author_id: 'user_2',
+          author_id: 'user_sochi_2',
           author_name: 'Дмитрий В.',
           author_image: '/images/avatar-placeholder.jpg',
           attributes: {},
           date: '1718321200',
           views: 112,
-          description: 'Передний бампер, под покраску. Все крепления целые, трещин нет. Небольшие потертости по нижней кромке.',
+          description: 'Передний бампер, под покраску.',
           address: 'Сочи/ул. Транспортная/28',
           coordinates: [39.7542, 43.5912], // [long, lat]
         },
 
-        // === ТОЧКА 3: 2 товара в подкатегории Шины и диски (проверка подкатегории) ===
+        // === НОВОСИБИРСК: Точка 3 (Станционная 30А) — 2 товара ===
         {
-          id: 'mock_shiny_1',
-          title: 'Летние шины Michelin Primacy 4',
-          price: 32000,
-          title_image: '/mockImg/1(3).png',
-          category_id: 41,
-          author_id: 'user_3',
-          author_name: 'Шинный Центр',
+          id: 'mock_avto_nsk_1',
+          title: 'Фара передняя левая',
+          price: 5000,
+          title_image: '/mockImg/1(1).png',
+          category_id: 40,
+          author_id: 'user_nsk_1',
+          author_name: 'АвтоРазбор НСК',
           author_image: '/images/avatar-placeholder.jpg',
-          attributes: { size: 'R17' },
-          date: '1718407600',
-          views: 250,
-          description: 'Комплект премиальных летних шин. Износ минимальный (один сезон). Отличное сцепление как на сухом, так и на мокром асфальте.',
-          address: 'Сочи/ул. Ленина/112',
-          coordinates: [39.9185, 43.4352], // [long, lat]
+          attributes: {},
+          date: '1718400000',
+          views: 88,
+          description: 'Оригинальная фара, состояние идеальное.',
+          address: 'Новосибирск/ул. Станционная/30А',
+          coordinates: [82.8522, 54.9964], // точные координаты ул. Станционная 30А [long, lat]
         },
         {
-          id: 'mock_shiny_2',
-          title: 'Литые диски R17 5x114.3',
-          price: 26000,
-          title_image: '/mockImg/1(1).png',
-          category_id: 41,
-          author_id: 'user_3',
-          author_name: 'Шинный Центр',
+          id: 'mock_avto_nsk_2',
+          title: 'Капот автомобиля',
+          price: 12000,
+          title_image: '/mockImg/1(2).png',
+          category_id: 40,
+          author_id: 'user_nsk_1',
+          author_name: 'АвтоРазбор НСК',
           author_image: '/images/avatar-placeholder.jpg',
-          attributes: { size: 'R17' },
-          date: '1718412000',
-          views: 98,
-          description: 'Ровные диски без сварки и трещин, проверены на станке.',
-          address: 'Сочи/ул. Ленина/112',
-          coordinates: [39.9185, 43.4352], // те же координаты — 2 товара в одной точке
+          attributes: {},
+          date: '1718403600',
+          views: 55,
+          description: 'Капот в хорошем состоянии, есть небольшие сколы.',
+          address: 'Новосибирск/ул. Станционная/30А',
+          coordinates: [82.8522, 54.9964], // те же координаты
         },
       ];
 
-      // 2. Парсинг фильтров
+      // 2. Парсинг фильтров и поискового запроса
       const filParam = body.fil || '';
       let currentPath = '';
 
@@ -327,10 +327,9 @@ export const catalogRequest = {
         searchedPosts = ALL_MOCK_POSTS.filter((post) => post.title.toLowerCase().includes(searchQuery) || post.description.toLowerCase().includes(searchQuery));
       }
 
-      // 3. Расчет категорий
+      // 3. Расчёт категорий для плашек
       const categoryMap: Record<number, { name: string; slug: string; count: number }> = {
         40: { name: 'Авто-мото', slug: 'avto-moto', count: 0 },
-        41: { name: 'Шины и диски', slug: 'avto-moto/shiny-i-diski', count: 0 },
       };
 
       searchedPosts.forEach((post) => {
@@ -339,7 +338,6 @@ export const catalogRequest = {
         }
       });
 
-      // 4. Формируем categories как объект (согласно SearchGetResponse)
       const categoriesObject: SearchGetResponse['categories'] = {};
       Object.entries(categoryMap)
         .filter(([_, value]) => value.count > 0)
@@ -353,15 +351,12 @@ export const catalogRequest = {
           };
         });
 
-      // 5. Фильтрация по категории (используем category_id вместо отсутствующего path)
-      let filteredPosts = searchedPosts;
+      // 4. Фильтрация по категории и сортировка
+      let filteredPosts = [...searchedPosts];
       if (currentPath === 'avto-moto') {
-        filteredPosts = searchedPosts.filter((p) => p.category_id === 40);
-      } else if (currentPath === 'avto-moto/shiny-i-diski') {
-        filteredPosts = searchedPosts.filter((p) => p.category_id === 41);
+        filteredPosts = filteredPosts.filter((p) => p.category_id === 40);
       }
 
-      // 6. Сортировка
       const currentSort = body.sort || 'date:asc';
       if (currentSort === 'price:asc') {
         filteredPosts.sort((a, b) => Number(a.price) - Number(b.price));
@@ -371,6 +366,7 @@ export const catalogRequest = {
         filteredPosts.sort((a, b) => Number(a.date) - Number(b.date));
       }
 
+      // 5. Возвращаем полный объект строго по типу SearchGetResponse
       return {
         count: filteredPosts.length,
         categories: categoriesObject,
@@ -513,61 +509,150 @@ export const catalogRequest = {
     // =========================================================================
     const useStub = true;
 
-    if (useStub) {
-      console.log('[MOCK GET DETAIL] Возвращаем карточку товара для ID:', body.post_id);
-
-      // Мок-данные строго по типу PostDetailResponse
-      const mockPostDetail: PostDetailResponse = {
-        post_id: body.post_id,
-        views: 125,
+    // Словарь соответствия ID из getMainSearchData -> данные товара и координаты
+    const DETAIL_BY_ID: Record<
+      string,
+      {
+        title: string;
+        price: number;
+        description: string;
+        title_image: string;
+        author_id: string;
+        author_name: string;
+        city: string;
+        street: string;
+        house: string;
+        coordinates: [number, number];
+      }
+    > = {
+      mock_avto_1: {
+        title: 'Дверь передняя правая Chery Tiggo 7',
         price: 15000,
-        title: 'Дверь передняя правая (оригинал)',
-        author_id: 'user_1',
-        author: {
-          id: 'user_1',
-          name: 'АвтоРазбор НСК',
-          email: 'test@example.com',
-          image: '/images/avatar-placeholder.jpg',
-          date_created: '2024-01-15T10:30:00Z',
-          full_name: 'Иванов Иван Иванович',
-          telephone: '+79991234567',
-          description: 'Официальный разбор автомобилей',
-          delivery_description: 'Доставка по городу и области',
-          address: {
-            city: 'Новосибирск',
-            street: 'ул. Станционная',
-            house: '30А',
-          },
-          coordinates: [82.9204, 55.0302], // [long, lat] Новосибирск
-        },
-        attributes: [
-          { key: 'Состояние', value: 'Б/у' },
-          { key: 'Производитель', value: 'Оригинал' },
-          { key: 'Цвет', value: 'Серебристый' },
-        ],
-        description: 'Оригинальная передняя правая дверь в отличном состоянии. Без вмятин и глубоких царапин. Подходит для моделей 2019-2023 годов. Все крепления целые.',
-        breadcrumbs: [
-          { id: 1, name: 'Авто-мото', slug: 'avto-moto' },
-          { id: 2, name: 'Запчасти', slug: 'zapchasti' },
-          { id: 3, name: 'Кузовные детали', slug: 'kuzovnye-detali' },
-        ],
-        images: ['/mockImg/1(1).png', '/mockImg/1(2).png', '/mockImg/1(3).png'],
-        directory_name: 'mock-directory',
-        posted_at: '2026-10-27T09:31:35.809029+00:00',
-        category_id: 40,
-        price_list_name: 'Основной прайс',
+        description: 'Оригинальная передняя правая дверь в отличном состоянии.',
         title_image: '/mockImg/1(1).png',
-        is_favourite: false,
-        address: {
-          city: 'Новосибирск',
-          street: 'ул. Станционная',
-          house: '30А',
-        },
-        coordinates: [82.9204, 55.0302], // [long, lat] Новосибирск
-      };
+        author_id: 'user_sochi_1',
+        author_name: 'АвтоРазбор Сочи',
+        city: 'Сочи',
+        street: 'ул. Навагинская',
+        house: '7',
+        coordinates: [39.7231, 43.5855],
+      },
+      mock_avto_1_2: {
+        title: 'Дверь задняя левая Chery Tiggo 7',
+        price: 13500,
+        description: 'Задняя левая дверь в сборе со стеклом.',
+        title_image: '/mockImg/1(2).png',
+        author_id: 'user_sochi_1',
+        author_name: 'АвтоРазбор Сочи',
+        city: 'Сочи',
+        street: 'ул. Навагинская',
+        house: '7',
+        coordinates: [39.7231, 43.5855],
+      },
+      mock_avto_1_3: {
+        title: 'Крыло переднее правое Chery Tiggo 7',
+        price: 7200,
+        description: 'Оригинальное крыло без коррозии.',
+        title_image: '/mockImg/1(3).png',
+        author_id: 'user_sochi_1',
+        author_name: 'АвтоРазбор Сочи',
+        city: 'Сочи',
+        street: 'ул. Навагинская',
+        house: '7',
+        coordinates: [39.7231, 43.5855],
+      },
+      mock_avto_2: {
+        title: 'Бампер передний',
+        price: 8500,
+        description: 'Передний бампер, под покраску.',
+        title_image: '/mockImg/1(2).png',
+        author_id: 'user_sochi_2',
+        author_name: 'Дмитрий В.',
+        city: 'Сочи',
+        street: 'ул. Транспортная',
+        house: '28',
+        coordinates: [39.7542, 43.5912],
+      },
+      mock_avto_nsk_1: {
+        title: 'Фара передняя левая',
+        price: 5000,
+        description: 'Оригинальная фара, состояние идеальное.',
+        title_image: '/mockImg/1(1).png',
+        author_id: 'user_nsk_1',
+        author_name: 'АвтоРазбор НСК',
+        city: 'Новосибирск',
+        street: 'ул. Станционная',
+        house: '30А',
+        coordinates: [82.8522, 54.9964], // точные координаты ул. Станционная, 30А (Новосибирск)
+      },
+      mock_avto_nsk_2: {
+        title: 'Капот автомобиля',
+        price: 12000,
+        description: 'Капот в хорошем состоянии, есть небольшие сколы.',
+        title_image: '/mockImg/1(2).png',
+        author_id: 'user_nsk_1',
+        author_name: 'АвтоРазбор НСК',
+        city: 'Новосибирск',
+        street: 'ул. Станционная',
+        house: '30А',
+        coordinates: [82.8522, 54.9964], // точные координаты ул. Станционная, 30А (Новосибирск)
+      },
+    };
 
-      return mockPostDetail;
-    }
+    // Если передан неизвестный ID (например, при прямом заходе на /product/123) — по умолчанию отдаём Новосибирск
+    const matched = DETAIL_BY_ID[body.post_id] ?? (body.post_id.includes('sochi') ? DETAIL_BY_ID.mock_avto_1 : DETAIL_BY_ID.mock_avto_nsk_1);
+
+    const mockPostDetail: PostDetailResponse = {
+      post_id: body.post_id,
+      views: 125,
+      price: matched.price,
+      title: matched.title,
+      author_id: matched.author_id,
+      author: {
+        id: matched.author_id,
+        name: matched.author_name,
+        email: 'test@example.com',
+        image: '/images/avatar-placeholder.jpg',
+        date_created: '2024-01-15T10:30:00Z',
+        full_name: 'Иванов Иван Иванович',
+        telephone: '+79991234567',
+        description: 'Официальный разбор автомобилей',
+        delivery_description: 'Доставка по городу и области',
+        address: {
+          city: matched.city,
+          street: matched.street,
+          house: matched.house,
+        },
+        coordinates: matched.coordinates,
+      },
+      attributes: [
+        { key: 'Состояние', value: 'Б/у' },
+        { key: 'Производитель', value: 'Оригинал' },
+        { key: 'Цвет', value: 'Серебристый' },
+      ],
+      description: matched.description,
+      breadcrumbs: [
+        { id: 1, name: 'Авто-мото', slug: 'avto-moto' },
+        { id: 2, name: 'Запчасти', slug: 'zapchasti' },
+        { id: 3, name: 'Кузовные детали', slug: 'kuzovnye-detali' },
+      ],
+      images: [matched.title_image, '/mockImg/1(2).png', '/mockImg/1(3).png'],
+      directory_name: 'mock-directory',
+      posted_at: '2026-10-27T09:31:35.809029+00:00',
+      category_id: 40,
+      price_list_name: 'Основной прайс',
+      title_image: matched.title_image,
+      is_favourite: false,
+      address: {
+        city: matched.city,
+        street: matched.street,
+        house: matched.house,
+      },
+      coordinates: matched.coordinates,
+    };
+
+    return mockPostDetail;
+
     // =========================================================================
     // THE END MOCK
     // =========================================================================
