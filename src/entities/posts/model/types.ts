@@ -13,6 +13,7 @@ export type PostItemProps = {
   date: number;
   views: number | string;
   description: string;
+  coordinates?: [number, number]; // [long, lat]
 };
 
 export type PostsListProps = {

@@ -12,6 +12,7 @@ import { SearchMapList } from './parts/searchListMap';
 import styles from './mapSearchWidget.module.css';
 import { normalizedPostItem } from '@/shared/lib';
 import { MapPostList } from '@/entities/posts';
+import { groupPostsByLocation } from '../lib/groupPostsByLocation';
 
 /**
  * Виджет результата поиска по карте
@@ -35,17 +36,7 @@ export const MapSearchWidget = ({ initialSearchData, onCloseMap }: MapSearchWidg
 
   // Вычисляем пропсы для карты из текущего состояния
   const isSplitView = drawerState.mode !== 'map';
-  const activePointId = drawerState.mode === 'product' ? String(drawerState.productId) : null;
-
-  // все точки
-  const mapPoints = useMemo<MapPointOpenFreeMap[]>(() => {
-    return (initialSearchData.posts ?? [])
-      .filter((post): post is typeof post & { coordinates: [number, number] } => Array.isArray(post.coordinates) && post.coordinates.length === 2)
-      .map((post) => ({
-        id: String(post.id),
-        coordinates: post.coordinates,
-      }));
-  }, [initialSearchData.posts]);
+  const activePointId = drawerState.mode === 'map' ? null : String(drawerState.pointId);
 
   // Переключение кнопки «Показать списком» (3А <-> 3Б)
   const handleToggleList = () => {
@@ -57,24 +48,35 @@ export const MapSearchWidget = ({ initialSearchData, onCloseMap }: MapSearchWidg
 
   const normalizedPosts = useMemo(() => (initialSearchData.posts ?? []).map((post) => normalizedPostItem(post)), [initialSearchData.posts]);
 
+  const { groupedPoints, mapPoints } = useMemo(() => groupPostsByLocation(normalizedPosts), [normalizedPosts]);
+  const activePoint = activePointId ? groupedPoints.get(activePointId) : undefined;
+  const selectedPosts = useMemo(() => {
+    if (drawerState.mode !== 'list') return [];
+    return groupedPoints.get(drawerState.pointId)?.posts ?? [];
+  }, [drawerState, groupedPoints]);
+
   return (
     <div className={styles.mapWidgetWrapper}>
       <ShowListButton onClick={handleToggleList} isActive={drawerState.mode === 'map'} />
 
       <div className={styles.mapAndContentWrapper}>
         {/* Карта рендерится всегда*/}
-        <SearchMapList points={mapPoints} activePointId={activePointId} isSplitView={isSplitView} onPointClick={(id) => setDrawerState({ mode: 'product', productId: id })} onMapClick={() => setDrawerState({ mode: 'map' })} />
+        <SearchMapList points={mapPoints} activePointId={activePointId} isSplitView={isSplitView} onPointClick={(id) => setDrawerState({ mode: 'list', pointId: String(id) })} onMapClick={() => setDrawerState({ mode: 'map' })} />
         {/* состояние Б, карта и список */}
         {isSplitView && (
           <aside className={styles.sidePanel}>
             {/* рендер список товаров */}
-            {drawerState.mode === 'list' && (
+            {drawerState.mode === 'list' && activePoint && (
               <div className={styles.rightBock}>
                 <MapPostList
-                  postsData={{
-                    count: initialSearchData.count,
-                    posts: normalizedPosts,
-                  }}
+                  posts={activePoint.posts}
+                  onSelectProduct={(productId) =>
+                    setDrawerState({
+                      mode: 'product',
+                      pointId: activePoint.id,
+                      productId: String(productId), // productId в стейте типа string
+                    })
+                  }
                 />
               </div>
             )}

@@ -9,7 +9,7 @@ import type { SearchGetResponse } from '@/shared/api/apiMethods/catalog';
  * product  - Состояние В: карта + карточка товара справа
  */
 
-export type MapDrawerState = { mode: 'map' } | { mode: 'list' } | { mode: 'product'; productId: string | number };
+export type MapDrawerState = { mode: 'map' } | { mode: 'list'; pointId: string } | { mode: 'product'; pointId: string; productId: string };
 
 /**
  * Входящие типы поиска по карте
