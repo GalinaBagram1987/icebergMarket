@@ -1,13 +1,14 @@
-import type { PostItemProps, PostsListProps } from '../model/types';
+import type { MapPostItemProps } from '../../module/types';
 import styles from './mapPostsList.module.css';
-import { PostCard } from './postCard';
+import { MapPostCard } from './mapPostCard';
+import { cn } from '@/shared/lib';
 
 /**
  * Типы для списка постов
  */
 
 type MapPostsListProps = {
-  posts: PostItemProps[];
+  posts: MapPostItemProps[];
   onSelectProduct: (productId: string | number) => void;
 };
 
@@ -22,10 +23,10 @@ export const MapPostList = ({ posts, onSelectProduct }: MapPostsListProps) => {
 
   return (
     <ul className={styles.ulStyle}>
-      {posts.map((postItem: PostItemProps) => (
+      {posts.map((postItem: MapPostItemProps) => (
         <li key={postItem.id} className={styles.liStyle}>
-          <button type="button" onClick={() => onSelectProduct(postItem.id)} className={styles.linkWrapper}>
-            <PostCard post={postItem} />
+          <button type="button" onClick={() => onSelectProduct(postItem.id)} className={cn(styles.linkWrapper, styles.buttonResertStyle)}>
+            <MapPostCard post={postItem} />
           </button>
         </li>
       ))}

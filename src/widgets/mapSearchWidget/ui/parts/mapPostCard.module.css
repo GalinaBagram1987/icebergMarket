@@ -1,0 +1,101 @@
+.postGridMap {
+  display: grid;
+  grid-template-columns: 193px minmax(0, 1fr) 113px;
+  align-items: start;
+  column-gap: 24px;
+
+  width: 630px;
+  height: 150px;
+
+  background-color: var(--bg-search-results);
+  padding: 0px 29px 0px 0px;
+
+  box-sizing: border-box;
+}
+
+.postImgMap {
+  display: block;
+  box-sizing: border-box;
+  height: 150px;
+  width: auto;
+  max-width: 193px;
+
+  object-fit: cover;
+  justify-self: center;
+}
+
+.prodDescriptionBlockMap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 8px 0px 13px 0px;
+}
+
+.postTitleMap {
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  margin-bottom: 28px;
+}
+
+.postTextMap {
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  /* ВКЛЮЧАЕМ АВТОМАТИЧЕСКОЕ ОБРЕЗАНИЕ ТЕКСТА */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+
+  /* Прячем всё, что не поместилось */
+  overflow: hidden;
+}
+
+.infoBlockMap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+
+  padding: 12px 0px 16px 0px;
+}
+
+.priceMap {
+  font-family: var(--font-price);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  margin-bottom: 23px;
+}
+
+.authorNameMap {
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+  margin-bottom: 9px;
+}
+
+.dateMap {
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+}
+
+.viewsMap {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}

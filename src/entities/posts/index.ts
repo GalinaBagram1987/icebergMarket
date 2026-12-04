@@ -1,2 +1,2 @@
 export { PostList } from './ui/postsList';
-export { MapPostList } from './ui/mapPostsList';
+export { MapPostList } from '../../widgets/mapSearchWidget/ui/parts/mapPostsList';

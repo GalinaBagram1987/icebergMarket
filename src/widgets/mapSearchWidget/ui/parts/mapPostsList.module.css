@@ -1,6 +1,4 @@
 .ulStyle {
-  margin-top: 15px;
-  margin-bottom: 54px;
   list-style: none; /* убирает маркеры */
   list-style-type: none; /* на случай, если list-style не сработал */
 }
@@ -20,6 +18,13 @@
   color: inherit;
 
   outline: 2px solid transparent;
+}
+
+.buttonResertStyle {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
 }
 
 .linkWrapper:hover {

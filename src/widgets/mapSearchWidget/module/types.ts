@@ -1,5 +1,5 @@
-import type { PostDetailResponse } from '@/shared/api/apiMethods/catalog';
 import type { SearchGetResponse } from '@/shared/api/apiMethods/catalog';
+import { AttributeItem } from '@/shared/api/apiMethods/catalog/type';
 
 /**
  * Состояния показа карты
@@ -24,6 +24,26 @@ export type MapSearchWidgetProps = {
 
   className?: string;
   t?: (key: string, options?: Record<string, any>) => string;
+};
+
+/**
+ * Тип для списка карты
+ */
+
+export type MapPostItemProps = {
+  id: string;
+  title: string;
+  price: number;
+  title_image: string;
+  category_id: number;
+  author_id: string;
+  author_name: string;
+  author_image: string;
+  attributes: AttributeItem[];
+  date: number;
+  views: number | string;
+  description: string;
+  coordinates?: [number, number]; // [long, lat]
 };
 
 // export type SearchGetResponse = {
