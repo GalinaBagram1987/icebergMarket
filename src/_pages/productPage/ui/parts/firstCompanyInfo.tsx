@@ -37,6 +37,7 @@ export const FirstCompanyInfo = ({ productSeller, address, telephone, coordinate
   const [openMap, setIsOpenMap] = useState<boolean>(false);
 
   const handleOpenMap = async () => {
+    console.log('Открываем модалку с координатами:', coordinates);
     setIsOpenMap(true);
   };
   const handleCloseMap = () => setIsOpenMap(false);

@@ -108,6 +108,7 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
 
   // Обновляем маркер и центр только при получении ВАЛИДНЫХ чисел lng/lat
   useEffect(() => {
+    console.log('Хук обновления. Координаты:', { lng, lat, isLoaded: !!mapInstanceRef.current });
     if (typeof lng !== 'number' || typeof lat !== 'number') return;
     if (!mapInstanceRef.current || !markerRef.current) return;
 

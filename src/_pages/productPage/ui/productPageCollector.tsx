@@ -36,7 +36,7 @@ export const ProductPageCollector = ({ productData, t }: ProductPageCollectorPro
         <div className={styles.gridOne}>
           <div className={styles.leftPartGridOne}>
             <span className={styles.price}>{price} p.</span>
-            <FirstCompanyInfo productSeller={author.name} address={address} telephone={author.telephone} />
+            <FirstCompanyInfo productSeller={author.name} address={address} telephone={author.telephone} coordinates={coordinates} />
             <ProductAttributes attributes={attributes} />
           </div>
 

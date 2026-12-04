@@ -28,14 +28,15 @@ const MapModalInner = ({ onClose, coordinates, error }: Omit<MapModalProps, 'isO
           <FaTimes />
         </button>
 
-        <div ref={mapRef} className={styles.mapContainer} />
-
-        {error && <div className={styles.loader}>{error}</div>}
-        {!error && !coordinates && (
+        {!coordinates && !error && (
           <div className={styles.loader}>
             <Spinner />
           </div>
         )}
+
+        {error && <div className={styles.loader}>{error}</div>}
+
+        {coordinates && !error && <div ref={mapRef} className={styles.mapContainer} />}
       </div>
     </div>
   );
