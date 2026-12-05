@@ -48,7 +48,7 @@ export type MapPostItemProps = {
 };
 
 export type ProductPrewievProps = {
-  t: (key: string, options?: Record<string, any>) => string;
+  t?: (key: string, options?: Record<string, any>) => string;
   productData: PostDetailResponse;
   onClick?: () => void;
 };

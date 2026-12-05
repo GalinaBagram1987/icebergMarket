@@ -8,6 +8,8 @@ import { getMediaUrl } from '@/shared/lib';
 import { formatToHumanDate } from '@/shared/lib';
 import { cn } from '@/shared/lib';
 import { ShowButtonPhone } from '@/features/showPhoneButton';
+import { useRouter } from 'next/navigation';
+import { Fragment } from 'react';
 
 /**
  * Превью карточки товара в видеет поиска
@@ -32,14 +34,31 @@ export const ProductPrewiev = ({ productData }: ProductPrewievProps) => {
   const description = productData.description;
   const rawImages = Array.isArray(productData.images) ? productData.images : [];
   const renderImages = rawImages.map((img) => getMediaUrl(img));
-  const mainImages = renderImages[0];
+  const mainImage = renderImages[0];
   const otherImages = renderImages.slice(1);
 
   const conditionAttr = attributes.find(isConditionPair);
   const otherAttr = conditionAttr ? attributes.filter((pair) => pair !== conditionAttr) : attributes;
 
+  const router = useRouter();
+
+  const handleOpenProductPage = () => {
+    router.push(`/product/${id}`);
+  };
+
   return (
-    <div className={styles.previewWrapper}>
+    <div
+      className={styles.previewWrapper}
+      onClick={handleOpenProductPage}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleOpenProductPage();
+        }
+      }}
+    >
       <h2 className={styles.title}>{productTitle}</h2>
       {/*Верхний блок цена, метаанные */}
       <div className={styles.priceAndViewWrapper}>
@@ -50,9 +69,9 @@ export const ProductPrewiev = ({ productData }: ProductPrewievProps) => {
             {t('productPage.id')}
             {id}
           </span>
-          <span>&middot</span>
+          <span>&middot;</span>
           <span>{date}</span>
-          <span>&middot</span>
+          <span>&middot;</span>
           <span>
             {views} {t('productPage.views')}
           </span>
@@ -60,11 +79,47 @@ export const ProductPrewiev = ({ productData }: ProductPrewievProps) => {
       </div>
       {/*Срединий блок. о компании, галерея */}
       <div className={styles.centralWrapper}>
-        <div className={styles.companyInfo}></div>
-        <div className={styles.photoGrid}></div>
+        <div className={styles.companyInfo}>
+          <p className={styles.seller}>{seller}</p>
+          <p className={cn(styles.companyInfoTextElement, styles.city)}>{city}</p>
+          <p className={cn(styles.companyInfoTextElement, styles.address)}>{address}</p>
+
+          <div className={styles.phoneButton} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+            <ShowButtonPhone phone={phone} />
+          </div>
+
+          {conditionAttr && (
+            <div className={styles.stateGroup}>
+              <p className={styles.companyInfoTextElement}>{conditionAttr[0]}</p>
+              <p className={styles.companyInfoTextElement}>{conditionAttr[1]}</p>
+            </div>
+          )}
+          <div className={styles.attributesGroup}>
+            {otherAttr.map(([key, val], index) => (
+              <Fragment key={`${key}-${index}`}>
+                <p className={styles.companyInfoTextElement}>{key}</p>
+                <p className={styles.companyInfoTextElement}>{val}</p>
+              </Fragment>
+            ))}
+          </div>
+        </div>
+        <div className={styles.photoGrid}>
+          {renderImages && (
+            <>
+              <img src={mainImage} className={cn(styles.mainPhoto, styles.allPhoto)} alt={`Фото товара ${productTitle}`} />
+              {otherImages.map((imgUrl, index) => (
+                <img key={`${imgUrl}-${index}`} src={imgUrl} className={cn(styles.allPhoto, styles.smallPhoto)} alt={`Фото товара ${productTitle} — ${index + 2}`} />
+              ))}
+            </>
+          )}
+          {!renderImages && <img src={PLACEHOLDER_IMAGE} className={cn(styles.mainPhoto, styles.allPhoto)} alt={`Фото товара ${productTitle}`} />}
+        </div>
       </div>
 
       {/*Нижний блок, описание */}
+      <div className={styles.descriptionWrapper}>
+        <p className={styles.descriptionText}>{description}</p>
+      </div>
     </div>
   );
 };

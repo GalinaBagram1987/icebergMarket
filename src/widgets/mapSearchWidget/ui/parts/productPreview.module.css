@@ -137,12 +137,20 @@
 }
 
 .mainPhoto {
+  grid-column: 1 / -1;
   width: 100%;
   height: 217px;
 }
 
 .allPhoto {
   overflow: hidden;
+  object-fit: cover;
+  display: block;
+}
+
+.smallPhoto {
+  height: 84px;
+  width: 100%;
 }
 
 /*Нижний блок, описание */
