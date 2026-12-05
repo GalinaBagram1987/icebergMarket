@@ -19,3 +19,9 @@ export const normalizeAttributePairs = (attributes: any[] | null | undefined): [
       .map(([key, val]) => [key, Array.isArray(val) ? val.join(', ') : String(val)] as [string, string]);
   });
 };
+
+export const isConditionPair = ([key, val]: [string, string]) => {
+  const k = key.toLowerCase().replace(':', '').trim();
+  const v = val.toLowerCase().trim();
+  return k === 'состояние' || k === 'state' || v === 'новое' || v === 'новый' || v === 'б/у';
+};

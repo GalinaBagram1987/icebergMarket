@@ -39,4 +39,4 @@ export { useOpenFreeMapSingle } from './mapHooks/useOpenFreeMapSingle';
 
 export type { UseOpenFreeMapListParams, UseOpenFreeMapSingleParams, MapPointOpenFreeMap } from './mapHooks/types';
 
-export { normalizeAttributePairs } from './normalizeAttributesPairs';
+export { normalizeAttributePairs, isConditionPair } from './normalizeAttributesPairs';
