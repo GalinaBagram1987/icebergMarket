@@ -38,3 +38,5 @@ export { coordinateConvector } from './coordinateConvector/coordinateConvector';
 export { useOpenFreeMapSingle } from './mapHooks/useOpenFreeMapSingle';
 
 export type { UseOpenFreeMapListParams, UseOpenFreeMapSingleParams, MapPointOpenFreeMap } from './mapHooks/types';
+
+export { normalizeAttributePairs } from './normalizeAttributesPairs';
