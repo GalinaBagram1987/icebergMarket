@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import type * as MapLibre from 'maplibre-gl';
 import { UseOpenFreeMapSingleParams } from './types';
 
+import { addRussiaMask } from './addRussianMask';
+
 const SOCHI_CENTER: [number, number] = [39.7257, 43.5855]; // long , lat
 const MARKER_COLOR = '#1E88E5';
 const CARTO_KEY = 'cb1_5gxk_1_06a11b6e65f6fd8933d0b22d';
@@ -78,6 +80,8 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
         map.on('load', () => {
           map.resize();
           setIsLoaded(true);
+
+          addRussiaMask(map);
         });
 
         mapInstanceRef.current = map;

@@ -19,15 +19,9 @@ export { useClickOutside } from './useClickOutside';
 export { getCoordinatesByAddress } from './coordinateConvector/coordinateByAdress';
 export { buildAddressForMap } from './coordinateConvector/buildAdressForMap';
 
-export { useYandexMap } from './mapHooks/useYandexMapSingle';
-
 export { MapModalSingle } from '../ui/mapModalSingle';
 
 export { formatToYear } from './formatDateToYear';
-
-export { useYandexMapList } from './mapHooks/useYandexMapList';
-
-export type { UseYandexMapListProps, MapPointItem } from './mapHooks/useYandexMapList';
 
 export { getMediaUrl } from './getMediaUrl';
 

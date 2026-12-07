@@ -6,6 +6,8 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { UseOpenFreeMapListParams } from './types';
 import type { MapPointOpenFreeMap } from './types';
 
+import { addRussiaMask } from './addRussianMask';
+
 /**
  * Дефолтные координаты и настройки
  */
@@ -106,6 +108,8 @@ export const useOpenFreeMapList = ({ points, activePointId = null, defaultCenter
             type: 'geojson',
             data: buildPointsGeoJSON(pointsRef.current, activeIdRef.current),
           });
+
+          addRussiaMask(map);
 
           map.addLayer({
             id: 'points-layer',
