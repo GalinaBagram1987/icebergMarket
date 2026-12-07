@@ -30,34 +30,47 @@ export const addRussianMask = (map: Map) => {
         ? [feature.geometry.coordinates[0] as [number, number][]]
         : [];
 
-  map.addSource('russia-mask-source', {
-    type: 'geojson',
-    data: {
-      type: 'Feature',
-      properties: {},
-      geometry: {
-        type: 'Polygon',
-        coordinates: [worldRing, ...holes],
-      },
+  const geoJsonData = {
+    type: 'Feature' as const,
+    properties: {},
+    geometry: {
+      type: 'Polygon' as const,
+      coordinates: [worldRing, ...holes],
     },
-  });
-
-  // располагаем слой поверх имеющиеся карты
-  const addLayerWhenReady = () => {
-    if (!map.getSource('russia-mask-source') || map.getLayer('russia-mask-layer')) return;
-    if (!map.isSourceLoaded('russia-mask-source')) return;
-
-    map.off('sourcedata', addLayerWhenReady);
-    map.addLayer({
-      id: 'russia-mask-layer',
-      type: 'fill',
-      source: 'russia-mask-source',
-      paint: {
-        'fill-color': '#d9d9d9',
-        'fill-opacity': 1,
-      },
-    });
   };
 
-  map.on('sourcedata', addLayerWhenReady);
+  // Функция, которая безопасно добавляет источник и слой
+  const setupMask = () => {
+    if (!map.isStyleLoaded()) return;
+
+    // Добавляем источник, если его еще нет
+    if (!map.getSource('russia-mask-source')) {
+      map.addSource('russia-mask-source', {
+        type: 'geojson',
+        data: geoJsonData,
+      });
+    }
+
+    // Добавляем слой, если его еще нет
+    if (!map.getLayer('russia-mask-layer')) {
+      map.addLayer({
+        id: 'russia-mask-layer',
+        type: 'fill',
+        source: 'russia-mask-source',
+        paint: {
+          'fill-color': '#d9d9d9',
+          'fill-opacity': 1,
+        },
+      });
+    }
+  };
+
+  //  Запускаем логику в зависимости от того, загружена ли карта
+  if (map.isStyleLoaded()) {
+    // Карта уже готова (например, при повторном рендере) — делаем сразу
+    setupMask();
+  } else {
+    // Карта еще грузится (при первом рендере) — ждем события load
+    map.once('load', setupMask);
+  }
 };
