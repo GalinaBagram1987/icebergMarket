@@ -5,8 +5,13 @@
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
+  background-color: var(--bg-search-results);
 
   padding: 15px 13px 20px 44px;
+}
+
+.previewWrapper:hover {
+  border: 1px solid var(--bg-border-hover);
 }
 
 .title {
@@ -16,27 +21,18 @@
   line-height: 1;
   letter-spacing: 0.05em;
   text-align: center;
-  margin: 0 auto;
   color: var(--text-black);
 }
 
 /*Верхний блок цена, метаанные */
 
-.priceAndViewWrapper {
-  display: grid;
-  grid-template-columns: 191px 1fr;
-  align-items: end;
-  margin-bottom: 15px 16px;
-}
-
 .metaDataBlock {
-  justify-self: end; /* прижимаем к правому краю */
-  align-self: start; /* держим у самого верха */
   white-space: nowrap;
 
   display: flex;
   flex-direction: row;
   align-items: center;
+  justify-content: flex-end;
   gap: 12px;
 
   font-family: var(--font-mono);
@@ -44,12 +40,12 @@
   font-size: 14px;
   letter-spacing: 0.05em;
   line-height: 1;
+
+  margin: 20px 20px;
 }
 
 .price {
-  justify-self: center;
-  align-self: end; /*прижимакем к к низу сетки */
-  margin: 0;
+  margin-bottom: 15px;
 
   font-family: var(--font-main);
   font-size: 16px;
@@ -157,10 +153,10 @@
 
 .descriptionWrapper {
   display: flex;
-  flex-direction: column;
   justify-content: start;
-  align-items: center;
+  align-items: flex-start;
   width: 100%;
+  margin-top: 40px;
 }
 
 .descriptionText {

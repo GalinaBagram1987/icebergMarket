@@ -46,6 +46,11 @@ export const ProductPrewiev = ({ productData }: ProductPrewievProps) => {
     router.push(`/product/${id}`);
   };
 
+  const lines = description
+    .split('.')
+    .map((line) => line.trim())
+    .filter(Boolean);
+
   return (
     <div
       className={styles.previewWrapper}
@@ -61,25 +66,22 @@ export const ProductPrewiev = ({ productData }: ProductPrewievProps) => {
     >
       <h2 className={styles.title}>{productTitle}</h2>
       {/*Верхний блок цена, метаанные */}
-      <div className={styles.priceAndViewWrapper}>
-        <p className={styles.price}>{price}р.</p>
 
-        <div className={styles.viewDataBlock}>
-          <span>
-            {t('productPage.id')}
-            {id}
-          </span>
-          <span>&middot;</span>
-          <span>{date}</span>
-          <span>&middot;</span>
-          <span>
-            {views} {t('productPage.views')}
-          </span>
-        </div>
+      <div className={styles.metaDataBlock}>
+        <span>
+          {t('productPage.id')}
+          {id}
+        </span>
+        <span>&middot;</span>
+        <span>{date}</span>
+        <span>&middot;</span>
+        <span>{t('productPage.views', { count: views })}</span>
       </div>
+
       {/*Срединий блок. о компании, галерея */}
       <div className={styles.centralWrapper}>
         <div className={styles.companyInfo}>
+          <p className={styles.price}>{price}р.</p>
           <p className={styles.seller}>{seller}</p>
           <p className={cn(styles.companyInfoTextElement, styles.city)}>{city}</p>
           <p className={cn(styles.companyInfoTextElement, styles.address)}>{address}</p>
@@ -118,7 +120,11 @@ export const ProductPrewiev = ({ productData }: ProductPrewievProps) => {
 
       {/*Нижний блок, описание */}
       <div className={styles.descriptionWrapper}>
-        <p className={styles.descriptionText}>{description}</p>
+        {lines.map((line, index) => (
+          <p key={index} className={styles.descriptionText}>
+            {line}
+          </p>
+        ))}
       </div>
     </div>
   );
