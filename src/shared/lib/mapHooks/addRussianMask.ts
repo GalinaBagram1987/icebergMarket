@@ -40,37 +40,39 @@ export const addRussianMask = (map: Map) => {
   };
 
   // Функция, которая безопасно добавляет источник и слой
-  const setupMask = () => {
+  const addMask = () => {
+    // Проверяем, что стиль точно загружен
     if (!map.isStyleLoaded()) return;
+    if (map.getSource('russia-mask-source')) return;
+    if (map.getLayer('russia-mask-layer')) return;
 
-    // Добавляем источник, если его еще нет
-    if (!map.getSource('russia-mask-source')) {
-      map.addSource('russia-mask-source', {
-        type: 'geojson',
-        data: geoJsonData,
-      });
-    }
-
-    // Добавляем слой, если его еще нет
-    if (!map.getLayer('russia-mask-layer')) {
-      map.addLayer({
-        id: 'russia-mask-layer',
-        type: 'fill',
-        source: 'russia-mask-source',
-        paint: {
-          'fill-color': '#d9d9d9',
-          'fill-opacity': 1,
+    map.addSource('russia-mask-source', {
+      type: 'geojson',
+      data: {
+        type: 'Feature',
+        properties: {},
+        geometry: {
+          type: 'Polygon',
+          coordinates: [worldRing, ...holes],
         },
-      });
-    }
+      },
+    });
+
+    map.addLayer({
+      id: 'russia-mask-layer',
+      type: 'fill',
+      source: 'russia-mask-source',
+      paint: {
+        'fill-color': '#d9d9d9',
+        'fill-opacity': 1,
+      },
+    });
   };
 
-  //  Запускаем логику в зависимости от того, загружена ли карта
+  // Используем style.load — гарантирует готовность стиля
   if (map.isStyleLoaded()) {
-    // Карта уже готова (например, при повторном рендере) — делаем сразу
-    setupMask();
+    addMask();
   } else {
-    // Карта еще грузится (при первом рендере) — ждем события load
-    map.once('load', setupMask);
+    map.once('style.load', addMask);
   }
 };
