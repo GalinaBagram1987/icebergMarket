@@ -6,7 +6,8 @@ import russianGeoJson from './russianGeoJson.json';
  * Добавляем слой на карту, который закроет мир и оставить Россию
  */
 
-export const addRussiaMask = (map: Map, beforeLayerId?: string) => {
+export const addRussianMask = (map: Map) => {
+  console.log('1. addRussianMask вызван, source:', map.getSource('russia-mask-source'));
   // Защита от повторного добавления при ре-рендере
   if (map.getSource('russia-mask-source')) return;
 
@@ -42,13 +43,21 @@ export const addRussiaMask = (map: Map, beforeLayerId?: string) => {
   });
 
   // располагаем слой поверх имеющиеся карты
-  map.addLayer({
-    id: 'russia-mask-layer',
-    type: 'fill',
-    source: 'russia-mask-source',
-    paint: {
-      'fill-color': '#d9d9d9',
-      'fill-opacity': 1,
-    },
-  });
+  const addLayerWhenReady = () => {
+    if (!map.getSource('russia-mask-source') || map.getLayer('russia-mask-layer')) return;
+    if (!map.isSourceLoaded('russia-mask-source')) return;
+
+    map.off('sourcedata', addLayerWhenReady);
+    map.addLayer({
+      id: 'russia-mask-layer',
+      type: 'fill',
+      source: 'russia-mask-source',
+      paint: {
+        'fill-color': '#d9d9d9',
+        'fill-opacity': 1,
+      },
+    });
+  };
+
+  map.on('sourcedata', addLayerWhenReady);
 };
