@@ -23,12 +23,36 @@ export const addRussianMask = (map: Map) => {
   ];
 
   // Вырезаем все контуры России как «дырки» (внутренние кольца)
-  const holes: [number, number][][] =
-    feature.geometry.type === 'MultiPolygon'
-      ? feature.geometry.coordinates.map((polygon) => polygon[0] as [number, number][] | undefined).filter((ring): ring is [number, number][] => Array.isArray(ring) && ring.length >= 50)
-      : feature.geometry.coordinates[0]
-        ? [feature.geometry.coordinates[0] as [number, number][]]
-        : [];
+  const holes: [number, number][][] = [];
+
+  const processRing = (ring: any) => {
+    // Кольцо должно быть массивом, минимум 4 точки (треугольник + замыкание)
+    if (!Array.isArray(ring) || ring.length < 50) return;
+
+    const first = ring[0];
+    const last = ring[ring.length - 1];
+
+    // Первая и последняя точки должны совпадать
+    if (!Array.isArray(first) || !Array.isArray(last) || first[0] !== last[0] || first[1] !== last[1]) return;
+
+    // Все координаты должны быть числами
+    const isValid = ring.every((pt: any) => Array.isArray(pt) && typeof pt[0] === 'number' && typeof pt[1] === 'number');
+
+    if (isValid) holes.push(ring as [number, number][]);
+  };
+
+  if (feature.geometry.type === 'MultiPolygon') {
+    feature.geometry.coordinates.forEach((polygon) => {
+      if (polygon[0]) processRing(polygon[0]);
+    });
+  } else if (feature.geometry.type === 'Polygon') {
+    if (feature.geometry.coordinates[0]) processRing(feature.geometry.coordinates[0]);
+  }
+
+  if (holes.length === 0) {
+    console.warn('Маска не добавлена: не найдено валидных колец для России');
+    return;
+  }
 
   const geoJsonData = {
     type: 'Feature' as const,
