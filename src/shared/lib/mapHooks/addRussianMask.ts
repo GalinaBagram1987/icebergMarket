@@ -25,7 +25,7 @@ export const addRussianMask = (map: Map) => {
   // Вырезаем все контуры России как «дырки» (внутренние кольца)
   const holes: [number, number][][] =
     feature.geometry.type === 'MultiPolygon'
-      ? feature.geometry.coordinates.map((polygon) => polygon[0] as [number, number][] | undefined).filter((ring): ring is [number, number][] => Array.isArray(ring) && ring.length > 0)
+      ? feature.geometry.coordinates.map((polygon) => polygon[0] as [number, number][] | undefined).filter((ring): ring is [number, number][] => Array.isArray(ring) && ring.length >= 50)
       : feature.geometry.coordinates[0]
         ? [feature.geometry.coordinates[0] as [number, number][]]
         : [];
