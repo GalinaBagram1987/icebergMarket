@@ -6,7 +6,8 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { UseOpenFreeMapListParams } from './types';
 import type { MapPointOpenFreeMap } from './types';
 
-import { addRussianMask } from './addRussianMask';
+// import { addRussianMask } from './addRussianMask';
+import type { LngLatBoundsLike } from 'maplibre-gl';
 
 /**
  * Дефолтные координаты и настройки
@@ -16,6 +17,10 @@ const SOCHI_CENTER: [number, number] = [39.7257, 43.5855]; // long , lat
 const MARKER_COLOR = '#1E88E5';
 const ACTIVE_MARKER_COLOR = '#E53935';
 const CARTO_KEY = 'cb1_5gxk_1_06a11b6e65f6fd8933d0b22d';
+const krasnodarKray: LngLatBoundsLike = [
+  [36.53, 43.38], // Юго-запад (SW)
+  [41.74, 46.88], // Северо-восток (NE)
+];
 
 /**
  * Вспомогательная функция: превращает массив точек в GeoJSON для MapLibre
@@ -84,6 +89,7 @@ export const useOpenFreeMapList = ({ points, activePointId = null, defaultCenter
           minZoom: 3,
           maxZoom: 19,
           container: mapRef.current,
+          maxBounds: krasnodarKray,
           style: {
             version: 8,
             sources: {
@@ -121,7 +127,7 @@ export const useOpenFreeMapList = ({ points, activePointId = null, defaultCenter
             },
           });
 
-          addRussianMask(map);
+          // addRussianMask(map);
 
           map.on('click', 'points-layer', (e) => {
             const feature = e.features?.[0];

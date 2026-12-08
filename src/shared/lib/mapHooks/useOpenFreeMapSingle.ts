@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type * as MapLibre from 'maplibre-gl';
 import { UseOpenFreeMapSingleParams } from './types';
-import { addKrasnodarKrayMap } from './addKrasnodarMask';
+import type { LngLatBoundsLike } from 'maplibre-gl';
+// import { addKrasnodarKrayMap } from './addKrasnodarMask';
 
 const SOCHI_CENTER: [number, number] = [39.7257, 43.5855]; // long , lat
 const MARKER_COLOR = '#1E88E5';
@@ -31,6 +32,10 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
   const validCoords = isValidCoordinates(coordinates) ? coordinates : null;
   const lng = validCoords?.[0];
   const lat = validCoords?.[1];
+  const krasnodarKray: LngLatBoundsLike = [
+    [36.53, 43.38], // Юго-запад (SW)
+    [41.74, 46.88], // Северо-восток (NE)
+  ];
 
   useEffect(() => {
     if (!mapRef.current || mapInstanceRef.current) return;
@@ -57,6 +62,7 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
           minZoom: 3,
           maxZoom: 19,
           container: mapRef.current,
+          maxBounds: krasnodarKray,
           style: {
             version: 8,
             sources: {
@@ -80,7 +86,7 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
           map.resize();
           setIsLoaded(true);
 
-          addKrasnodarKrayMap(map);
+          // addKrasnodarKrayMap(map);
         });
 
         mapInstanceRef.current = map;
