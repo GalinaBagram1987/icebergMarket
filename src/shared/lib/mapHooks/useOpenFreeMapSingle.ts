@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import type * as MapLibre from 'maplibre-gl';
 import { UseOpenFreeMapSingleParams } from './types';
 import { addKrasnodarKrayMap } from './addKrasnodarMask';
-// import { addRussianMask } from './addRussianMask';
 
 const SOCHI_CENTER: [number, number] = [39.7257, 43.5855]; // long , lat
 const MARKER_COLOR = '#1E88E5';

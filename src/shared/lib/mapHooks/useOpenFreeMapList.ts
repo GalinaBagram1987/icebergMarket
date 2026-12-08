@@ -109,8 +109,6 @@ export const useOpenFreeMapList = ({ points, activePointId = null, defaultCenter
             data: buildPointsGeoJSON(pointsRef.current, activeIdRef.current),
           });
 
-          addRussianMask(map);
-
           map.addLayer({
             id: 'points-layer',
             type: 'circle',
@@ -122,6 +120,8 @@ export const useOpenFreeMapList = ({ points, activePointId = null, defaultCenter
               'circle-stroke-color': '#ffffff',
             },
           });
+
+          addRussianMask(map);
 
           map.on('click', 'points-layer', (e) => {
             const feature = e.features?.[0];
