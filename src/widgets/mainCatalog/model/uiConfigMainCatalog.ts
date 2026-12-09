@@ -81,7 +81,7 @@ export const mainCatalogUiData = {
     listPaddindBottom: '21px',
   },
 
-  'bytovaia-tekhnika': {
+  'bytovaya-tekhnika': {
     area: 'appliances',
     order: 5,
     src: household5,
@@ -111,7 +111,7 @@ export const mainCatalogUiData = {
     listPaddingRight: '28',
     listPaddindBottom: '1px',
   },
-  'vodnaia-tekhnika': {
+  'vodnaya-tekhnika': {
     area: 'water-tech',
     order: 7,
     src: waterGoods7,
