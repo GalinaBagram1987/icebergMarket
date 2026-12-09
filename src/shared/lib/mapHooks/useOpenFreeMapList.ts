@@ -18,7 +18,7 @@ const MARKER_COLOR = '#1E88E5';
 const ACTIVE_MARKER_COLOR = '#E53935';
 const CARTO_KEY = 'cb1_5gxk_1_06a11b6e65f6fd8933d0b22d';
 const krasnodarKray: LngLatBoundsLike = [
-  [36.53, 43.38], // Юго-запад (SW)
+  [36.53, 43], // Юго-запад (SW)
   [41.74, 46.88], // Северо-восток (NE)
 ];
 

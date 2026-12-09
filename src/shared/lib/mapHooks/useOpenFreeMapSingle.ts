@@ -33,7 +33,7 @@ export const useOpenFreeMapSingle = ({ coordinates, zoom = 15 }: UseOpenFreeMapS
   const lng = validCoords?.[0];
   const lat = validCoords?.[1];
   const krasnodarKray: LngLatBoundsLike = [
-    [36.53, 43.38], // Юго-запад (SW)
+    [36.53, 43], // Юго-запад (SW)
     [41.74, 46.88], // Северо-восток (NE)
   ];
 
