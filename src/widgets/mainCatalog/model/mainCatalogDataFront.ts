@@ -14,7 +14,7 @@ export const mainCatalogDataFront = {
       { name: '...', slug: 'avto-moto', path: 'avto-moto', isDots: true },
     ],
   },
-  'kompiutery-i-tsifrovaia-tekhnika': {
+  'kompyutery-i-tsifrovaya-tekhnika': {
     name: 'Компьютеры и цифровая техника',
     slug: 'kompyutery-i-tsifrovaya-tekhnika',
     path: 'kompyutery-i-tsifrovaya-tekhnika',
@@ -37,7 +37,7 @@ export const mainCatalogDataFront = {
       { name: '...', slug: 'kompyutery-i-tsifrovaya-tekhnika', path: 'kompyutery-i-tsifrovaya-tekhnika', isDots: true },
     ],
   },
-  'stroitelstvo-remont-stroi-prom-materialy': {
+  'stroitelstvo-remont-stroy-prom-materialy': {
     name: 'Строительство, ремонт, материалы',
     slug: 'stroitelstvo-remont-stroy-prom-materialy',
     path: 'stroitelstvo-remont-stroy-prom-materialy',
@@ -144,7 +144,7 @@ export const mainCatalogDataFront = {
     subcategories: [
       { name: 'Посуда', slug: 'posuda', path: 'posuda-i-kukhonnye-prinadlezhnosti/posuda' },
       { name: 'Столовые приборы', slug: 'stolovye-pribory', path: 'posuda-i-kukhonnye-prinadlezhnosti/stolovye-pribory' },
-      { name: 'kukhonnyy-inventar-i-aksessuary', slug: 'kukhonnyi-inventar-i-aksessuary', path: 'posuda-i-kukhonnye-prinadlezhnosti/kukhonnyy-inventar-i-aksessuary' },
+      { name: 'Кухонный инвентарь и аксессуары', slug: 'kukhonnyi-inventar-i-aksessuary', path: 'posuda-i-kukhonnye-prinadlezhnosti/kukhonnyy-inventar-i-aksessuary' },
     ],
   },
   'tkani-i-shveynaya-furnitura': {

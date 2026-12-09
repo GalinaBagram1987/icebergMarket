@@ -35,7 +35,7 @@ export const mainCatalogUiData = {
     listPaggingRight: '46px',
     listPaddindBottom: '52px',
   },
-  'kompiutery-i-tsifrovaia-tekhnika': {
+  'kompyutery-i-tsifrovaya-tekhnika': {
     area: 'computers',
     order: 2,
     src: computers2,
@@ -50,7 +50,7 @@ export const mainCatalogUiData = {
     listPaddingRight: '17px',
     listPaddindBottom: '26px',
   },
-  'stroitelstvo-remont-stroi-prom-materialy': {
+  'stroitelstvo-remont-stroy-prom-materialy': {
     area: 'construction',
     order: 3,
     src: construction3,
@@ -133,7 +133,7 @@ export const mainCatalogUiData = {
     headerHeight: '67px',
     cardHeight: '67px',
   },
-  'tovary-dlia-dachi-sada-i-ogoroda': {
+  'tovary-dlya-dachi-sada-i-ogoroda': {
     area: 'garden-country',
     order: 9,
     src: dacha9,
@@ -144,7 +144,7 @@ export const mainCatalogUiData = {
     headerHeight: '67px',
     cardHeight: '67px',
   },
-  'tovary-dlia-zhivotnykh': {
+  'tovary-dlya-zhivotnykh': {
     area: 'animals',
     order: 10,
     src: animals10,
@@ -185,7 +185,7 @@ export const mainCatalogUiData = {
     listPaddingRight: '5px',
     listPaddindBottom: '25px',
   },
-  'tkani-i-shveinaia-furnitura': {
+  'tkani-i-shveynaya-furnitura': {
     area: 'fabrics',
     order: 13,
     src: fabrics13,
