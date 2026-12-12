@@ -1,0 +1,78 @@
+.btnGroup {
+  display: flex;
+
+  border: 1px solid var(--border-black25);
+  border-radius: var(--radius-sm);
+
+  width: 300px;
+  height: 40px;
+  margin: 90px 45px;
+  box-sizing: border-box;
+
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.buttonReset {
+  background: none;
+  border: none;
+
+  padding: 0;
+  margin: 0;
+
+  font: inherit;
+
+  width: auto;
+  text-align: inherit;
+
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+  color: inherit;
+}
+
+.sizeTab {
+  width: 150px;
+  height: 100%;
+}
+
+/*========= стили для 'login' =========*/
+.insertButtonLogin {
+  background-color: var(--bd-netural);
+}
+
+.insertButtonLogin:hover {
+  background-color: var(--bg-light);
+}
+
+.regButtonLogin {
+  background-color: var(--bg-white);
+}
+
+.regButtonLogin:hover {
+  background-color: var(--bg-mainCatalog);
+  text-decoration: none;
+}
+
+/*========= стили для 'registration' =========*/
+
+.insertButtonRegistration {
+  background-color: var(--bg-white);
+}
+
+.insertButtonRegistration:hover {
+  background-color: var(--bg-mainCatalog);
+}
+
+.regButtonRegistration {
+  background-color: var(--bg-mainCatalog);
+}
+
+.regButtonRegistration:hover {
+  background-color: var(--bg-light);
+  text-decoration: none;
+}

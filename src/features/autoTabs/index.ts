@@ -1,0 +1,1 @@
+export { AutoTabs } from './autoTabs';
