@@ -1,2 +1,53 @@
 .form {
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.fieldWrapper1 {
+  width: 100%;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.fieldWrapper2 {
+  width: 100%;
+  margin-bottom: 43px;
+  display: flex;
+  flex-direction: column;
+}
+
+.inputField {
+  width: 340px;
+  height: 40px;
+
+  border: 1px solid var(--border-black35);
+  border-radius: var(--border-sm);
+}
+
+.labelForInput {
+  align-items: flex-end;
+}
+
+.errorStyle {
+  color: var(--color-danger);
+}
+
+.mb1 {
+  margin-bottom: 21px;
+}
+
+.m1 {
+  width: 100%;
+  display: block;
+  text-align: right;
+}
+
+.m2 {
+  width: 100%;
+  display: block;
+  text-align: center;
 }

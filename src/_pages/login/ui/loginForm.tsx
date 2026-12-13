@@ -31,19 +31,23 @@ export const LoginForm = () => {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-      <div>
-        <input id="login" {...register('login')} />
-        <label htmlFor="email">{t('login.eMail')}</label>
-        {errors.login && <div>{errors.login.message}</div>}
+      <div className={styles.fieldWrapper1}>
+        <input id="login" className={cn(styles.inputField)} {...register('login')} />
+        <label htmlFor="email" className={styles.m1}>
+          {t('login.eMail')}
+        </label>
+        {errors.login && <div className={styles.errorStyle}>{errors.login.message}</div>}
       </div>
 
-      <div>
-        <input id="password" {...register('password')} />
-        <label htmlFor="password">{t('login.password')}</label>
-        {errors.password && <div>{errors.password.message}</div>}
+      <div className={styles.fieldWrapper2}>
+        <input id="password" className={cn(styles.inputField)} {...register('password')} />
+        <label htmlFor="password" className={styles.m2}>
+          {t('login.password')}
+        </label>
+        {errors.password && <div className={styles.errorStyle}>{errors.password.message}</div>}
       </div>
 
-      <InputButton type="submit" disabled={!isValid} isLoading={isSubmitting}>
+      <InputButton type="submit" disabled={!isValid} isLoading={isSubmitting} className={styles.mb1}>
         {t('login.interButton')}
       </InputButton>
 
