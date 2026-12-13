@@ -65,6 +65,13 @@ export type UpdateTokenType = {
 };
 
 /**
+ * Типы для выхода из аккуунта
+ * POST /api/v1/logout
+ */
+
+export type LogoutResponse = null;
+
+/**
  * Запроса данных пользователя
  *  POST /api/v1/users/get-user
  * не требует параметров.
@@ -106,6 +113,11 @@ const ERROR_MESSAGES: Record<string, string> = {
   'Incorrect username or password!': 'Неверная почта или пароль',
   'No phone number provided!': 'Для регистрации юрлица необходимо указать телефон',
   'Incorrect phone number!': 'Некорректный формат номера телефона',
+  // коды из logout и get-user:
+  NO_UID: 'Вы не авторизованы',
+  NO_SUCH_USER: 'Пользователь не найден или не авторизован',
+  'Token has expired!': 'Сессия истекла, обновите страницу или войдите снова',
+  'Invalid signature!': 'Ошибка авторизации, войдите в аккаунт заново',
 };
 
 export const parseApiError = (error: unknown, fallbackMessage = 'Произошла ошибка'): Error => {
