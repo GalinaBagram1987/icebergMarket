@@ -47,6 +47,7 @@
 
 .insertButtonLogin:hover {
   background-color: var(--bg-light);
+  text-decoration: none;
 }
 
 .regButtonLogin {
@@ -66,6 +67,7 @@
 
 .insertButtonRegistration:hover {
   background-color: var(--bg-mainCatalog);
+  text-decoration: none;
 }
 
 .regButtonRegistration {

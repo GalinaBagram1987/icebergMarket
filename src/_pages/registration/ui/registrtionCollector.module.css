@@ -1,0 +1,62 @@
+.pageWrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: auto;
+
+  gap: 183px;
+
+  padding: 62px 168px 125px 142px;
+}
+
+.autoTabsMargin {
+  margin-bottom: 45px 30px;
+}
+
+.formCardWrapper {
+  width: 450px;
+  height: 753px;
+  background-color: var(--bg-white);
+  border-radius: var(--radius-md);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+
+  font-family: var(--font-mono);
+
+  padding: 0 55px 22px 55px;
+}
+
+.fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.fieldset:disabled {
+  opacity: 0.6;
+}
+
+.successWindow {
+  position: relative;
+  flex-shrink: 0;
+
+  width: 450px;
+  height: 189px;
+  background-color: var(--bg-white);
+  border-radius: var(--radius-md);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  font-family: var(--font-mono);
+}

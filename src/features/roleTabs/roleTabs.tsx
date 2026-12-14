@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { cn } from '@/shared/lib';
-import styles from './individualLegal.module.css';
+import styles from './roleTabs.module.css';
 
 /**
  * Типы для таба переключения
@@ -27,7 +27,7 @@ export const RoleTabs = ({ role, onChange, className }: RoleTabsProps) => {
     <div className={cn(styles.btnGroup, className)}>
       {/* Левая кнопка: заблокирована, при наведении показывает тултип */}
       {/* При разблокировке делаем кнопкой, добавляем onClick={() => onChange(1)} */}
-      <span className={cn(styles.btnResert, styles.sizeTab, styles.btnIndividual)}>
+      <span className={cn(styles.btnResert, styles.sizeTab, styles.btnIdividual)}>
         {t('registration.individual')}
 
         {/* Всплывающая подсказка */}
