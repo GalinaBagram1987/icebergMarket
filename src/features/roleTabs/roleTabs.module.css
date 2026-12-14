@@ -1,0 +1,110 @@
+.btnGroup {
+  display: flex;
+  width: 340px;
+  height: 40px;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--border-black35);
+  border-radius: var(--radius-sm);
+}
+
+.btnResert {
+  background: none;
+  border: none;
+  outline: none;
+
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font: inherit;
+  width: auto;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.sizeTab {
+  width: 170px;
+  height: 100%;
+}
+
+.btnIdividual {
+  position: relative;
+  background-color: var(--bg-white);
+  color: var(--border-dark);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  cursor: not-allowed;
+}
+
+.btnLegal {
+  background-color: var(--bd-netural);
+  color: var(--text-black);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  cursor: default;
+}
+
+.tooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: calc(100% + 12px); /* отступ над кнопкой с учётом хвостика */
+  right: 0; /* выравниваем по правому краю левой кнопки, как на скрине */
+
+  width: 196px;
+  min-height: 42px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background-color: var(--bg-white);
+  color: var(--text-dark, #222222);
+  font-size: 13px;
+  line-height: 1.2;
+
+  /* Тонкая серая рамка по контуру */
+  border: 1px solid var(--border-black25);
+  /* Скругляем 3 угла, а нижний правый оставляем острым под хвостик */
+  border-radius: 6px 6px 0 6px;
+
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+
+/* Внешний треугольник (создаёт серую обводку хвостика) */
+.tooltip::before {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  right: -1px; /* вровень с правой границей рамки */
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 26px 9px 0; /* скос слева направо вниз */
+  border-color: transparent var(--border-black25) transparent transparent;
+}
+
+/* Внутренний треугольник (заливает хвостик белым фоном, перекрывая нижнюю линию рамки) */
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -7.5px;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 24px 8px 0;
+  border-color: transparent var(--bg-white) transparent transparent;
+}
+
+.btnIdividual:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
