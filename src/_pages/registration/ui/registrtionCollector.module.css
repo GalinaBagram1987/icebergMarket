@@ -13,7 +13,7 @@
 }
 
 .autoTabsMargin {
-  margin-top: 45px;
+  margin-bottom: 31px;
 }
 
 .formCardWrapper {
@@ -30,7 +30,7 @@
 
   font-family: var(--font-mono);
 
-  padding: 0 55px 22px 55px;
+  padding: 45px 55px 22px 55px;
 }
 
 .fieldset:disabled {

@@ -6,7 +6,6 @@
 
   width: 300px;
   height: 40px;
-  margin: 90px 45px;
   box-sizing: border-box;
 
   font-size: 18px;
@@ -42,7 +41,7 @@
 
 /*========= стили для 'login' =========*/
 .insertButtonLogin {
-  background-color: var(--bd-netural);
+  background-color: var(--bg-netural);
 }
 
 .insertButtonLogin:hover {

@@ -16,7 +16,7 @@ export const RegistrationCollector = () => {
       <div className={styles.pageWrapper}>
         {/* Левая карточка с табами и формой (по умолчанию стоит по центру) */}
         <div className={styles.formCardWrapper}>
-          <AutoTabs variant="registration" /> {/*className={styles.autoTabsMargin} */}
+          <AutoTabs variant="registration" className={styles.autoTabsMargin} />
           <RegistrationForm role={role} onRoleChange={setRole} isLocked={isFormLocked} onSuccess={(email) => setSubmittedEmail(email)} />
         </div>
         {submittedEmail && <div className={styles.successWindow}></div>}

@@ -33,7 +33,7 @@ export const LoginForm = () => {
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       <div className={styles.fieldWrapper1}>
         <input id="login" className={cn(styles.inputField)} {...register('login')} />
-        <label htmlFor="email" className={styles.m1}>
+        <label htmlFor="login" className={styles.m1}>
           {t('login.eMail')}
         </label>
         {errors.login && <div className={styles.errorStyle}>{errors.login.message}</div>}

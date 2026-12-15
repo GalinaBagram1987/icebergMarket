@@ -15,10 +15,10 @@ export type AutoTabsProps = {
  * принимают пропсы и ссылки на страницу *
  */
 
-export const AutoTabs = ({ variant }: AutoTabsProps) => {
+export const AutoTabs = ({ variant, className }: AutoTabsProps) => {
   const t = useTranslations('icebergMarket');
   return (
-    <div className={styles.btnGroup}>
+    <div className={cn(styles.btnGroup, className)}>
       {/* страница Вход */}
       {variant === 'login' && (
         <>

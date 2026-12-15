@@ -6,6 +6,10 @@
   align-items: center;
 }
 
+.autoTabsMargin {
+  margin-top: 90px 45px;
+}
+
 .fieldWrapper1 {
   width: 100%;
   margin-bottom: 28px;
