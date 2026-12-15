@@ -35,14 +35,13 @@
   position: relative;
   background-color: var(--bg-white);
   color: var(--border-dark);
-  /* border-radius: var(--radius-sm) 0 0 var(--radius-sm); */
+
   cursor: not-allowed;
 }
 
 .btnLegal {
-  background-color: var(--bd-netural);
+  background-color: var(--bg-mainCatalog);
   color: var(--text-black);
-  /* border-radius: 0 var(--radius-sm) var(--radius-sm) 0; */
   cursor: default;
 }
 
@@ -50,13 +49,13 @@
   visibility: hidden;
   opacity: 0;
   position: absolute;
-  bottom: calc(100% + 12px); /* отступ над кнопкой с учётом хвостика */
   width: 196px;
   min-height: 42px;
   padding: 6px 10px;
   box-sizing: border-box;
-
-  left: 0;
+  /* Размещение тултипа */
+  bottom: calc(100% - 12px);
+  left: -170px;
 
   display: flex;
   align-items: center;

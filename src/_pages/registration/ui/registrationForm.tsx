@@ -21,7 +21,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
 
   return (
     <form>
-      <fieldset disabled={isLocked} className={styles.fieldset}>
+      <fieldset disabled={isLocked} className={styles.fieldsetReset}>
         <RoleTabs role={role} onChange={onRoleChange} />
       </fieldset>
     </form>
