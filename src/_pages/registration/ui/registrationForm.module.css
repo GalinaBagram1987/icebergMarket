@@ -10,14 +10,71 @@
   min-width: 0;
 }
 
+.roleButMargin {
+  margin-bottom: 26px;
+}
+
+.inputStyle {
+  width: 340px;
+  height: 40px;
+
+  border: 1px solid var(--border-black35);
+  border-radius: var(--radius-sm);
+}
+
+.labelForInput {
+  align-items: flex-start;
+}
+
+.errorStyle {
+  color: var(--color-danger);
+}
+
+.checkBoxWrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+
+  width: 340px;
+  height: 25px;
+  gap: 29px;
+}
+
+.checkBoxStyles {
+  width: 20px;
+  height: 20px;
+
+  border: 1px solid var(--border-black41);
+  border-radius: var(--radius-sm);
+}
+
+.checkBoxText {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-black);
+  line-height: 1.2;
+}
+
+.checkBoxLink {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-deep);
+  line-height: 1.2;
+  text-decoration: underline;
+}
+
 .m1 {
+  width: 100%;
   margin-bottom: 13px;
 }
 
 .m2 {
+  width: 100%;
   margin-bottom: 30px;
 }
 
 .m3 {
+  width: 100%;
   margin-bottom: 45px;
 }

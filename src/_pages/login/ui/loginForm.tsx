@@ -19,7 +19,7 @@ export const LoginForm = () => {
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      login: '',
+      email: '',
       password: '',
     },
     mode: 'onBlur',
@@ -32,11 +32,11 @@ export const LoginForm = () => {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       <div className={styles.fieldWrapper1}>
-        <input id="login" className={cn(styles.inputField)} {...register('login')} />
-        <label htmlFor="login" className={styles.m1}>
+        <input id="email" className={cn(styles.inputField)} {...register('email')} />
+        <label htmlFor="email" className={styles.m1}>
           {t('login.eMail')}
         </label>
-        {errors.login && <div className={styles.errorStyle}>{errors.login.message}</div>}
+        {errors.email && <div className={styles.errorStyle}>{errors.email.message}</div>}
       </div>
 
       <div className={styles.fieldWrapper2}>

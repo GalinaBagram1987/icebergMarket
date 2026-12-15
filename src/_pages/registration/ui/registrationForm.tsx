@@ -1,10 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
 import styles from './registrationForm.module.css';
 import { RoleTabs } from '@/features/roleTabs';
 import { cn } from '@/shared/lib';
+import Link from 'next/link';
+import { registrationSchema } from '../module/schema';
+import type { RegistrationFormValues } from '../module/schema';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 export type RegistrationFormProps = {
   role: 1 | 2;
@@ -20,25 +24,90 @@ export type RegistrationFormProps = {
 export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onSuccess }: RegistrationFormProps) => {
   const t = useTranslations('icebergMarket');
 
+  // 1. Инициализируем форму и достаём register, handleSubmit и errors
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting, isValid },
+  } = useForm<RegistrationFormValues>({
+    resolver: zodResolver(registrationSchema),
+    defaultValues: {
+      orgName: '',
+      login: '',
+      password: '',
+      passwordTwo: '',
+      email: '',
+      phone: '',
+      agreement: false,
+    },
+    mode: 'onChange',
+  });
+
+  const onSubmit = async (data: RegistrationFormValues) => {
+    // Здесь будет вызов authorizationApi.registrationRequest
+  };
+
   return (
     <form>
       <fieldset disabled={isLocked} className={styles.fieldsetReset}>
-        <RoleTabs role={role} onChange={onRoleChange} />
-        <input id='orgName'></input>
-        <label htmlFor='orgName' className={cn(styles. , styles.m1)}>{t('registration.organization')}</label>
-        <input id='login'></input>
-        <label htmlFor='login' className={cn(styles. , styles.m1)}>{t('registration.login')}</label>
-        <input id='password'></input>
-        <label htmlFor='password' className={cn(styles. , styles.m1)}>{t('registration.password')}</label>
-        <input id='passwordTwo'></input>
-        <label htmlFor='passwordTwo' className={cn(styles. , styles.m1)}>{t('registration.passwordMore')}</label>
-        <input id='email'></input>
-        <label htmlFor='email' className={cn(styles. , styles.m1)}>{t('registration.email')}</label>
-        <input id='phone'></input>
-        <label htmlFor='phone' className={cn(styles. , styles.m2)}>{t('registration.phone')}</label>
-        
-        <input type="checkbox" id='agreement'></input>
-        <label htmlFor='agreement' className={cn(styles. , styles.m3)}>{t('registration.checkBoxOne')}{t('registration.checkBoxTwo')}</label>
+        <RoleTabs role={role} onChange={onRoleChange} className={styles.roleButMargin} />
+        <div className={styles.m1}>
+          <input id="orgName" className={styles.inputStyle}></input>
+          <label htmlFor="orgName" className={styles.labelForInput}>
+            {t('registration.organization')}
+          </label>
+          {errors.orgName && <div className={styles.errorStyle}>{errors.orgName.message}</div>}
+        </div>
+
+        <div className={styles.m1}>
+          <input id="login" className={styles.inputStyle}></input>
+          <label htmlFor="login" className={styles.labelForInput}>
+            {t('registration.login')}
+          </label>
+          {errors.login && <div className={styles.errorStyle}>{errors.login.message}</div>}
+        </div>
+
+        <div className={styles.m1}>
+          <input id="password" className={styles.inputStyle}></input>
+          <label htmlFor="password" className={styles.labelForInput}>
+            {t('registration.password')}
+          </label>
+          {errors.password && <div className={styles.errorStyle}>{errors.password.message}</div>}
+        </div>
+
+        <div className={styles.m1}>
+          <input id="passwordTwo" className={styles.inputStyle}></input>
+          <label htmlFor="passwordTwo" className={styles.labelForInput}>
+            {t('registration.passwordMore')}
+          </label>
+          {errors.passwordTwo && <div className={styles.errorStyle}>{errors.passwordTwo.message}</div>}
+        </div>
+
+        <div className={styles.m1}>
+          <input id="email" className={styles.inputStyle}></input>
+          <label htmlFor="email" className={styles.labelForInput}>
+            {t('registration.email')}
+          </label>
+          {errors.email && <div className={styles.errorStyle}>{errors.email.message}</div>}
+        </div>
+
+        <div className={styles.m2}>
+          <input id="phone" className={styles.inputStyle}></input>
+          <label htmlFor="phone" className={cn(styles.labelForInput, styles.m2)}>
+            {t('registration.phone')}
+          </label>
+          {errors.phone && <div className={styles.errorStyle}>{errors.phone.message}</div>}
+        </div>
+
+        <div className={cn(styles.checkBoxWrapper, styles.m3)}>
+          <input type="checkbox" id="agreement" className={styles.checkBoxStyles}></input>
+          <label htmlFor="agreement">
+            <span className={styles.checkBoxText}>{t('registration.checkBoxOne')}</span>
+            <Link href={'/rules-use'} className={styles.checkBoxLink}>
+              {t('registration.checkBoxTwo')}
+            </Link>
+          </label>
+        </div>
       </fieldset>
     </form>
   );
