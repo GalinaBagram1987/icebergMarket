@@ -10,6 +10,8 @@
   gap: 183px;
 
   padding: 62px 168px 125px 142px;
+
+  box-sizing: border-box;
 }
 
 .autoTabsMargin {
@@ -18,7 +20,8 @@
 
 .formCardWrapper {
   width: 450px;
-  height: 753px;
+  min-height: 753px;
+  height: auto;
   background-color: var(--bg-white);
   border-radius: var(--radius-md);
 
@@ -37,6 +40,7 @@
   opacity: 0.6;
 }
 
+/* окно отправки письма */
 .successWindow {
   position: relative;
   flex-shrink: 0;

@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
 import styles from './registrationForm.module.css';
@@ -11,6 +12,7 @@ import type { RegistrationFormValues } from '../module/schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { InputButton } from '@/shared/ui/inputButtonsUi';
 import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem/authorizationRequest';
+import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai';
 
 export type RegistrationFormProps = {
   role: 1 | 2;
@@ -25,6 +27,9 @@ export type RegistrationFormProps = {
 
 export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onSuccess }: RegistrationFormProps) => {
   const t = useTranslations('icebergMarket');
+
+  const [isShowPassword, setIsShowPassword] = useState(false);
+  const [isShowPasswordTwo, setIsShowPasswordTwo] = useState(false);
 
   // 1. Инициализируем форму и достаём register, handleSubmit и errors
   const {
@@ -85,7 +90,13 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={styles.m1}>
-          <input id="password" className={cn(styles.inputStyle, errors.password && styles.inputError)} {...register('password')}></input>
+          <div className={styles.passwordWrapper}>
+            <input id="password" type={isShowPassword ? 'text' : 'password'} className={cn(styles.inputStyle, styles.passwordInput, errors.password && styles.inputError)} {...register('password')} />
+            <button type="button" onClick={() => setIsShowPassword((prev) => !prev)} className={styles.eyeButton} aria-label={isShowPassword ? 'Скрыть пароль' : 'Показать пароль'}>
+              {isShowPassword ? <AiOutlineEye size={20} /> : <AiOutlineEyeInvisible size={20} />}
+            </button>
+          </div>
+
           <label htmlFor="password" className={styles.labelForInput}>
             {t('registration.password')}
           </label>
@@ -93,7 +104,13 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={styles.m1}>
-          <input id="passwordTwo" className={cn(styles.inputStyle, errors.passwordTwo && styles.inputError)} {...register('passwordTwo')}></input>
+          <div className={styles.passwordWrapper}>
+            <input id="passwordTwo" type={isShowPasswordTwo ? 'text' : 'password'} className={cn(styles.inputStyle, styles.passwordInput, errors.passwordTwo && styles.inputError)} {...register('passwordTwo')} />
+            <button type="button" onClick={() => setIsShowPasswordTwo((prev) => !prev)} className={styles.eyeButton} aria-label={isShowPassword ? 'Скрыть пароль' : 'Показать пароль'}>
+              {isShowPasswordTwo ? <AiOutlineEye size={20} /> : <AiOutlineEyeInvisible size={20} />}
+            </button>
+          </div>
+
           <label htmlFor="passwordTwo" className={styles.labelForInput}>
             {t('registration.passwordMore')}
           </label>
