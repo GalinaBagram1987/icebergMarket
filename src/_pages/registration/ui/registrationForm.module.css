@@ -1,6 +1,7 @@
 .formWrapper {
   width: 340px;
-  height: 100%;
+  min-height: 753px;
+  height: auto;
 }
 
 .fieldsetReset {
@@ -20,14 +21,29 @@
 
   border: 1px solid var(--border-black35);
   border-radius: var(--radius-sm);
+  outline: none; /* отключает встроенный оранжево-красный контур браузера */
+}
+
+.inputStyle:focus {
+  border-color: var(--accent-hover);
 }
 
 .labelForInput {
   align-items: flex-start;
 }
 
+/* Класс для рамки самого инпута при ошибке */
+.inputError,
+.inputError:focus {
+  border-color: var(--color-danger);
+}
+
+/* Класс для текста ошибки под инпутом */
+
 .errorStyle {
   color: var(--color-danger);
+  border-color: var(--color-danger);
+  font-size: 14px;
 }
 
 .checkBoxWrapper {

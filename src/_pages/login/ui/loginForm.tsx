@@ -32,7 +32,7 @@ export const LoginForm = () => {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       <div className={styles.fieldWrapper1}>
-        <input id="email" className={cn(styles.inputField)} {...register('email')} />
+        <input id="email" className={cn(styles.inputField, errors.email && styles.inputError)} {...register('email')} />
         <label htmlFor="email" className={styles.m1}>
           {t('login.eMail')}
         </label>
@@ -40,7 +40,7 @@ export const LoginForm = () => {
       </div>
 
       <div className={styles.fieldWrapper2}>
-        <input id="password" className={cn(styles.inputField)} {...register('password')} />
+        <input id="password" className={cn(styles.inputField, errors.password && styles.inputError)} {...register('password')} />
         <label htmlFor="password" className={styles.m2}>
           {t('login.password')}
         </label>

@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { registrationSchema } from '../module/schema';
 import type { RegistrationFormValues } from '../module/schema';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { error } from 'node:console';
 
 export type RegistrationFormProps = {
   role: 1 | 2;
@@ -52,7 +53,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
       <fieldset disabled={isLocked} className={styles.fieldsetReset}>
         <RoleTabs role={role} onChange={onRoleChange} className={styles.roleButMargin} />
         <div className={styles.m1}>
-          <input id="orgName" className={styles.inputStyle}></input>
+          <input id="orgName" className={cn(styles.inputStyle, errors.orgName && styles.inputError)} {...register('orgName')}></input>
           <label htmlFor="orgName" className={styles.labelForInput}>
             {t('registration.organization')}
           </label>
@@ -60,7 +61,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={styles.m1}>
-          <input id="login" className={styles.inputStyle}></input>
+          <input id="login" className={cn(styles.inputStyle, errors.login && styles.inputError)} {...register('login')}></input>
           <label htmlFor="login" className={styles.labelForInput}>
             {t('registration.login')}
           </label>
@@ -68,7 +69,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={styles.m1}>
-          <input id="password" className={styles.inputStyle}></input>
+          <input id="password" className={cn(styles.inputStyle, errors.password && styles.inputError)} {...register('password')}></input>
           <label htmlFor="password" className={styles.labelForInput}>
             {t('registration.password')}
           </label>
@@ -76,7 +77,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={styles.m1}>
-          <input id="passwordTwo" className={styles.inputStyle}></input>
+          <input id="passwordTwo" className={cn(styles.inputStyle, errors.passwordTwo && styles.inputError)} {...register('passwordTwo')}></input>
           <label htmlFor="passwordTwo" className={styles.labelForInput}>
             {t('registration.passwordMore')}
           </label>
@@ -84,7 +85,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={styles.m1}>
-          <input id="email" className={styles.inputStyle}></input>
+          <input id="email" className={cn(styles.inputStyle, errors.email && styles.inputError)} {...register('email')}></input>
           <label htmlFor="email" className={styles.labelForInput}>
             {t('registration.email')}
           </label>
@@ -92,7 +93,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={styles.m2}>
-          <input id="phone" className={styles.inputStyle}></input>
+          <input id="phone" className={cn(styles.inputStyle, errors.phone && styles.inputError)} {...register('phone')}></input>
           <label htmlFor="phone" className={cn(styles.labelForInput, styles.m2)}>
             {t('registration.phone')}
           </label>

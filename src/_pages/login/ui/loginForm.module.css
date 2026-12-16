@@ -30,14 +30,30 @@
 
   border: 1px solid var(--border-black35);
   border-radius: var(--border-sm);
+
+  outline: none;
+}
+
+.inputField:focus {
+  border-color: var(--accent-hover);
 }
 
 .labelForInput {
   align-items: flex-end;
 }
 
+/* Класс для рамки самого инпута при ошибке */
+.inputError,
+.inputError:focus {
+  border-color: var(--color-danger);
+}
+
+/* Класс для текста ошибки под инпутом */
+
 .errorStyle {
   color: var(--color-danger);
+  border-color: var(--color-danger);
+  font-size: 14px;
 }
 
 .mb1 {
