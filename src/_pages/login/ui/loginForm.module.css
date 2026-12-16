@@ -1,9 +1,13 @@
 .form {
   width: 340px;
+  height: auto;
+  min-height: 570px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
+
+  flex-shrink: 0;
 }
 
 .autoTabsMargin {

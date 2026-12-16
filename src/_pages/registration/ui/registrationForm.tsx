@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { registrationSchema } from '../module/schema';
 import type { RegistrationFormValues } from '../module/schema';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { error } from 'node:console';
+import { InputButton } from '@/shared/ui/inputButtonsUi';
 
 export type RegistrationFormProps = {
   role: 1 | 2;
@@ -108,6 +108,9 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
               {t('registration.checkBoxTwo')}
             </Link>
           </label>
+        </div>
+        <div className={styles.sendButtonClass}>
+          <InputButton type="submit">{t('registration.send')}</InputButton>
         </div>
       </fieldset>
     </form>

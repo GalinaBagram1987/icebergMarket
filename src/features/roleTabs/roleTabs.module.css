@@ -7,6 +7,8 @@
 
   border: 1px solid var(--border-black35);
   border-radius: var(--radius-sm);
+
+  flex-shrink: 0;
 }
 
 .btnResert {

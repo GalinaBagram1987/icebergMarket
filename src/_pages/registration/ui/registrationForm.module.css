@@ -2,6 +2,8 @@
   width: 340px;
   min-height: 753px;
   height: auto;
+
+  flex-shrink: 0;
 }
 
 .fieldsetReset {
@@ -93,4 +95,12 @@
 .m3 {
   width: 100%;
   margin-bottom: 45px;
+}
+
+.sendButtonClass {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 22px;
 }
