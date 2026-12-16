@@ -1,11 +1,13 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { AutoTabs } from '@/features/autoTabs';
 import styles from './registrtionCollector.module.css';
 import { RegistrationForm } from './registrationForm';
 
 export const RegistrationCollector = () => {
+  const t = useTranslations('icebergMarket');
   const [role, setRole] = useState<1 | 2>(2);
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
 
@@ -19,7 +21,12 @@ export const RegistrationCollector = () => {
           <AutoTabs variant="registration" className={styles.autoTabsMargin} />
           <RegistrationForm role={role} onRoleChange={setRole} isLocked={isFormLocked} onSuccess={(email) => setSubmittedEmail(email)} />
         </div>
-        {submittedEmail && <div className={styles.successWindow}></div>}
+        {submittedEmail && (
+          <div className={styles.successWindow}>
+            <span>{t('registration.ok')}</span>
+            <span></span>
+          </div>
+        )}
       </div>
     </div>
   );

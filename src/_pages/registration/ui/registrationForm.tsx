@@ -10,6 +10,7 @@ import { registrationSchema } from '../module/schema';
 import type { RegistrationFormValues } from '../module/schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { InputButton } from '@/shared/ui/inputButtonsUi';
+import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem/authorizationRequest';
 
 export type RegistrationFormProps = {
   role: 1 | 2;
@@ -29,6 +30,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting, isValid },
   } = useForm<RegistrationFormValues>({
     resolver: zodResolver(registrationSchema),
@@ -45,11 +47,25 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
   });
 
   const onSubmit = async (data: RegistrationFormValues) => {
-    // Здесь будет вызов authorizationApi.registrationRequest
+    try {
+      await authorizationApi.registrationRequest({
+        // orgName: data.orgName,
+        username: data.login,
+        role,
+        password: data.password,
+        email: data.email,
+        telephone: data.phone,
+      });
+      onSuccess(data.email);
+    } catch (error) {
+      if (error instanceof Error) {
+        setError('root', { message: error.message });
+      }
+    }
   };
 
   return (
-    <form>
+    <form onSubmit={handleSubmit(onSubmit)}>
       <fieldset disabled={isLocked} className={styles.fieldsetReset}>
         <RoleTabs role={role} onChange={onRoleChange} className={styles.roleButMargin} />
         <div className={styles.m1}>
@@ -101,7 +117,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={cn(styles.checkBoxWrapper, styles.m3)}>
-          <input type="checkbox" id="agreement" className={styles.checkBoxStyles}></input>
+          <input type="checkbox" id="agreement" className={styles.checkBoxStyles} {...register('agreement')}></input>
           <label htmlFor="agreement">
             <span className={styles.checkBoxText}>{t('registration.checkBoxOne')}</span>
             <Link href={'/rules-use'} className={styles.checkBoxLink}>
@@ -110,7 +126,10 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
           </label>
         </div>
         <div className={styles.sendButtonClass}>
-          <InputButton type="submit">{t('registration.send')}</InputButton>
+          {errors.root && <div className={styles.errorStyle}>{errors.root.message}</div>}
+          <InputButton type="submit" disabled={!isValid} isLoading={isSubmitting}>
+            {t('registration.send')}
+          </InputButton>
         </div>
       </fieldset>
     </form>

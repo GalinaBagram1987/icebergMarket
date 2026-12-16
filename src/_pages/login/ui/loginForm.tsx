@@ -9,12 +9,16 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { cn } from '@/shared/lib';
 import { InputButton } from '@/shared/ui/inputButtonsUi';
 import styles from './loginForm.module.css';
+import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem/authorizationRequest';
+import { useRouter } from 'next/router';
 
 export const LoginForm = () => {
   const t = useTranslations('icebergMarket');
+  const router = useRouter();
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting, isValid },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -26,7 +30,13 @@ export const LoginForm = () => {
   });
 
   const onSubmit = async (data: LoginFormValues) => {
-    // Вызов запроса из shared/api с типизированными данными data
+    try {
+      await authorizationApi.loginRequest({ email: data.email, password: data.password });
+    } catch (error) {
+      if (error instanceof Error) {
+        setError('root', { message: error.message });
+      }
+    }
   };
 
   return (
