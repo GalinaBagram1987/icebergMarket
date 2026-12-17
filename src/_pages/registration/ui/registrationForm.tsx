@@ -31,8 +31,9 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
   const [isShowPassword, setIsShowPassword] = useState(false);
   const [isShowPasswordTwo, setIsShowPasswordTwo] = useState(false);
 
-  // 1. Инициализируем форму и достаём register, handleSubmit и errors
+  // Инициализируем форму и достаём register, handleSubmit и errors
   const {
+    watch,
     register,
     handleSubmit,
     setError,
@@ -40,22 +41,20 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
   } = useForm<RegistrationFormValues>({
     resolver: zodResolver(registrationSchema),
     defaultValues: {
-      orgName: '',
-      login: '',
+      username: '',
       password: '',
       passwordTwo: '',
       email: '',
       phone: '',
       agreement: false,
     },
-    mode: 'onChange',
+    mode: 'all',
   });
 
   const onSubmit = async (data: RegistrationFormValues) => {
     try {
       await authorizationApi.registrationRequest({
-        // orgName: data.orgName,
-        username: data.login,
+        username: data.username,
         role,
         password: data.password,
         email: data.email,
@@ -69,24 +68,21 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
     }
   };
 
+  // const currentValues = watch(); // добавьте watch в деструктуризацию useForm
+  // const debugCheck = registrationSchema.safeParse(currentValues);
+
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <fieldset disabled={isLocked} className={styles.fieldsetReset}>
+      {/* <div style={{ fontSize: 12, color: 'red' }}>{debugCheck.success ? `Схема валидна! isValid=${String(isValid)}, isLocked=${String(isLocked)}` : debugCheck.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join(' | ')}</div> */}
+
+      <fieldset disabled={isLocked || isSubmitting} className={styles.fieldsetReset}>
         <RoleTabs role={role} onChange={onRoleChange} className={styles.roleButMargin} />
         <div className={styles.m1}>
-          <input id="orgName" className={cn(styles.inputStyle, errors.orgName && styles.inputError)} {...register('orgName')}></input>
-          <label htmlFor="orgName" className={styles.labelForInput}>
+          <input id="username" className={cn(styles.inputStyle, errors.username && styles.inputError)} {...register('username')} />
+          <label htmlFor="username" className={styles.labelForInput}>
             {t('registration.organization')}
           </label>
-          {errors.orgName && <div className={styles.errorStyle}>{errors.orgName.message}</div>}
-        </div>
-
-        <div className={styles.m1}>
-          <input id="login" className={cn(styles.inputStyle, errors.login && styles.inputError)} {...register('login')}></input>
-          <label htmlFor="login" className={styles.labelForInput}>
-            {t('registration.login')}
-          </label>
-          {errors.login && <div className={styles.errorStyle}>{errors.login.message}</div>}
+          {errors.username && <div className={styles.errorStyle}>{errors.username.message}</div>}
         </div>
 
         <div className={styles.m1}>
@@ -106,7 +102,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         <div className={styles.m1}>
           <div className={styles.passwordWrapper}>
             <input id="passwordTwo" type={isShowPasswordTwo ? 'text' : 'password'} className={cn(styles.inputStyle, styles.passwordInput, errors.passwordTwo && styles.inputError)} {...register('passwordTwo')} />
-            <button type="button" onClick={() => setIsShowPasswordTwo((prev) => !prev)} className={styles.eyeButton} aria-label={isShowPassword ? 'Скрыть пароль' : 'Показать пароль'}>
+            <button type="button" onClick={() => setIsShowPasswordTwo((prev) => !prev)} className={styles.eyeButton} aria-label={isShowPasswordTwo ? 'Скрыть пароль' : 'Показать пароль'}>
               {isShowPasswordTwo ? <AiOutlineEye size={20} /> : <AiOutlineEyeInvisible size={20} />}
             </button>
           </div>
@@ -118,7 +114,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={styles.m1}>
-          <input id="email" className={cn(styles.inputStyle, errors.email && styles.inputError)} {...register('email')}></input>
+          <input type="email" id="email" className={cn(styles.inputStyle, errors.email && styles.inputError)} {...register('email')} />
           <label htmlFor="email" className={styles.labelForInput}>
             {t('registration.email')}
           </label>
@@ -126,7 +122,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={styles.m2}>
-          <input id="phone" className={cn(styles.inputStyle, errors.phone && styles.inputError)} {...register('phone')}></input>
+          <input type="phone" id="phone" className={cn(styles.inputStyle, errors.phone && styles.inputError)} {...register('phone')} />
           <label htmlFor="phone" className={cn(styles.labelForInput, styles.m2)}>
             {t('registration.phone')}
           </label>
@@ -134,7 +130,7 @@ export const RegistrationForm = ({ role = 2, onRoleChange, isLocked = false, onS
         </div>
 
         <div className={cn(styles.checkBoxWrapper, styles.m3)}>
-          <input type="checkbox" id="agreement" className={styles.checkBoxStyles} {...register('agreement')}></input>
+          <input type="checkbox" id="agreement" className={styles.checkBoxStyles} {...register('agreement')} />
           <label htmlFor="agreement">
             <span className={styles.checkBoxText}>{t('registration.checkBoxOne')}</span>
             <Link href={'/rules-use'} className={styles.checkBoxLink}>

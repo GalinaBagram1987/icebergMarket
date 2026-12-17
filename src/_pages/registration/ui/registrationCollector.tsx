@@ -21,10 +21,15 @@ export const RegistrationCollector = () => {
           <AutoTabs variant="registration" className={styles.autoTabsMargin} />
           <RegistrationForm role={role} onRoleChange={setRole} isLocked={isFormLocked} onSuccess={(email) => setSubmittedEmail(email)} />
         </div>
+        {/*Правая карточка с подтверждением */}
         {submittedEmail && (
           <div className={styles.successWindow}>
             <span>{t('registration.ok')}</span>
-            <span></span>
+            <span>
+              {t('registration.LinkSendOne')} <strong>{submittedEmail}</strong>
+            </span>
+            <span>{t('registration.LinkSendTwo')}</span>
+            <span>{t('registration.LinkSendThree')}</span>
           </div>
         )}
       </div>

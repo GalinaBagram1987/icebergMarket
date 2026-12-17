@@ -19,7 +19,7 @@ export const authorizationApi = {
 
   registrationRequest: async (data: RegistrationRequestType) => {
     try {
-      const response = await apiWithInterceptors.post<RegistrationResponseType>(`registration`, data);
+      const response = await apiWithInterceptors.post<RegistrationResponseType>('/registration', data);
       return response.data;
     } catch (error) {
       throw parseApiError(error, 'Ошибка регистрации');
@@ -31,7 +31,7 @@ export const authorizationApi = {
    */
   confirmEmailRequest: async (data: ConfirmEmailRequest): Promise<ConfirmEmailResponse> => {
     try {
-      const response = await apiWithInterceptors.post('user-confirm', data);
+      const response = await apiWithInterceptors.post('/user-confirm', data);
       return response.data;
     } catch (error) {
       throw parseApiError(error, 'Ошибка подтверждения регистрации');
@@ -45,7 +45,7 @@ export const authorizationApi = {
 
   loginRequest: async (data: LoginType): Promise<null> => {
     try {
-      const response = await apiWithInterceptors.post('login', data);
+      const response = await apiWithInterceptors.post('/login', data);
       return response.data;
     } catch (error) {
       throw parseApiError(error, 'Ошибка входа');
@@ -58,7 +58,7 @@ export const authorizationApi = {
 
   refreshTokenRequest: async (data: UpdateTokenType): Promise<null> => {
     try {
-      const response = await apiWithInterceptors.post('refresh', data);
+      const response = await apiWithInterceptors.post('/refresh', data);
       return response.data;
     } catch (error) {
       throw parseApiError(error, 'Ошибка входа');
@@ -71,7 +71,7 @@ export const authorizationApi = {
 
   LogoutRequest: async (): Promise<LogoutResponse> => {
     try {
-      const response = await apiWithInterceptors.post<LogoutResponse>('logout', null);
+      const response = await apiWithInterceptors.post<LogoutResponse>('/logout', null);
       return response.data;
     } catch (error) {
       throw parseApiError(error, 'Ошибка при выходе из аккаунта');
@@ -84,7 +84,7 @@ export const authorizationApi = {
 
   getUserDataRequest: async (): Promise<GetUserType> => {
     try {
-      const response = await apiWithInterceptors.post<GetUserType>('users/get-user', null);
+      const response = await apiWithInterceptors.post<GetUserType>('/users/get-user', null);
       return response.data;
     } catch (error) {
       throw parseApiError(error, 'Ошибка получения данных пользователя');
