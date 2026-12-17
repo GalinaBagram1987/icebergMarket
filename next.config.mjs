@@ -20,6 +20,18 @@ const nextConfig = {
   // Настройки проксирования, чтобы обойти CORS-ошибки с микросервисами
   async rewrites() {
     return [
+      // Эндпоинты авторизации и профиля — БЕЗ слэша в конце
+      {
+        source: '/api/v1/:authPath(registration|login|logout|refresh|user-confirm)',
+        destination: `${API_ORIGIN}/api/v1/:authPath`,
+        basePath: false,
+      },
+      {
+        source: '/api/v1/users/:path*',
+        destination: `${API_ORIGIN}/api/v1/users/:path*`,
+        basePath: false,
+      },
+      // Всё остальное (каталог, поиск, категории)
       {
         source: '/api/v1/:path*',
         /* Универсальный путь: Next.js сам подставит нужное значение из активного .env файла */
