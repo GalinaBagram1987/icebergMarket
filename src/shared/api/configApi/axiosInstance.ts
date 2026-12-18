@@ -15,7 +15,7 @@ const isServer = typeof window === 'undefined';
 export const axiosInstance = axios.create({
   baseURL: isServer ? `${process.env.API_ORIGIN || 'https://testback.ru'}/api/v1/` : '/api/v1/',
   withCredentials: true,
-  timeout: 10000,
+  timeout: 30000,
   headers: {
     'Content-Type': 'application/json',
     ...(process.env.API_TOKEN && { 'X-API-Token': process.env.API_TOKEN }),
