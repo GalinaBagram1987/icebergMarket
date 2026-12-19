@@ -1,17 +1,29 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AutoTabs } from '@/features/autoTabs';
 import styles from './registrtionCollector.module.css';
 import { RegistrationForm } from './registrationForm';
 import { CloseButton } from '@/shared/ui/closeButton';
 import { cn } from '@/shared/lib';
+import { useRouter } from 'next/router';
 
 export const RegistrationCollector = () => {
+  const router = useRouter();
   const t = useTranslations('icebergMarket');
   const [role, setRole] = useState<1 | 2>(2);
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    const channel = new BroadcastChannel('auth_channel');
+    channel.onmessage = (event) => {
+      if (event.data === 'email_confirmed') {
+        router.push('/login');
+      }
+    };
+    return () => channel.close();
+  }, [router]);
 
   const isFormLocked = Boolean(submittedEmail);
 
