@@ -11,7 +11,7 @@ import { registrationSchema } from '../module/schema';
 import type { RegistrationFormValues } from '../module/schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { InputButton } from '@/shared/ui/inputButtonsUi';
-import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem/authorizationRequest';
+import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem';
 import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai';
 
 export type RegistrationFormProps = {

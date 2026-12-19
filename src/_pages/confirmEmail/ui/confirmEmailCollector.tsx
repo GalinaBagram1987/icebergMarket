@@ -1,7 +1,12 @@
-import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem/authorizationRequest';
+import { useState } from 'react';
+import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem';
+import type { ConfirmEmailRequest, ConfirmEmailResponse } from '@/shared/api/apiMethods/authorizationSystem';
+import type { ConfirmStatus } from '../module/types';
 import styles from './confirmEmailCollector.module.css';
 
-export const ConfirmEmailCollector = () => {
+export const ConfirmEmailCollector = ({ token }: ConfirmEmailRequest): ConfirmEmailResponse => {
+  const [confirm, setConfirm] = useState<ConfirmStatus>('loading');
+
   await authorizationApi.confirmEmailRequest({ token });
   setStatus('success');
 
