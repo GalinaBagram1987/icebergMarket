@@ -1,93 +1,248 @@
-import { apiWithInterceptors } from '../../configApi';
-import type { RegistrationRequestType, RegistrationResponseType, LoginType, ConfirmEmailRequest, ConfirmEmailResponse } from './types';
-import type { LogoutResponse, UpdateTokenType, GetUserType } from './types';
+import type { RegistrationRequestType, RegistrationResponseType, LoginType, ConfirmEmailRequest, ConfirmEmailResponse, LogoutResponse, GetUserType } from './types';
+import type { ForgotPasswordRequest, ChangePasswordRequest, ChangeEmailRequest, ActionStatusResponse } from './types';
 import { parseApiError } from './types';
-
-/**
- * Объект в котором написаны все функции запросов к бэкенду
- * для системы авторизации и работы с пользователем
- * базовые url-адреса
- * /api/v1/
- * /api/v1/users/
- */
 
 export const authorizationApi = {
   /**
-   * Запрос регитсрации нового пользователя
+   * Запрос регистрации нового пользователя
    * POST /api/v1/registration
    */
+  registrationRequest: async (data: RegistrationRequestType): Promise<RegistrationResponseType> => {
+    const formBody = new URLSearchParams();
+    formBody.append('username', data.username);
+    formBody.append('password', data.password);
+    formBody.append('email', data.email);
+    formBody.append('role', String(data.role));
+    if (data.telephone) {
+      formBody.append('telephone', data.telephone);
+    }
 
-  registrationRequest: async (data: RegistrationRequestType) => {
-    try {
-      const response = await apiWithInterceptors.post<RegistrationResponseType>('/registration', data);
-      return response.data;
-    } catch (error) {
-      throw parseApiError(error, 'Ошибка регистрации');
+    const response = await fetch('/api/v1/registration', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: formBody.toString(),
+      credentials: 'include',
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw parseApiError(errorData, 'Ошибка регистрации');
     }
-  },
-  /**
-   * Подтверждение email по токену из письма
-   * POST /api/v1/user-confirm
-   */
-  confirmEmailRequest: async (data: ConfirmEmailRequest): Promise<ConfirmEmailResponse> => {
-    try {
-      const response = await apiWithInterceptors.post('/user-confirm', data);
-      return response.data;
-    } catch (error) {
-      throw parseApiError(error, 'Ошибка подтверждения регистрации');
-    }
+    return await response.json().catch(() => ({}));
   },
 
   /**
    * Авторизация пользователя
    * POST /api/v1/login
    */
-
   loginRequest: async (data: LoginType): Promise<null> => {
-    try {
-      const response = await apiWithInterceptors.post('/login', data);
-      return response.data;
-    } catch (error) {
-      throw parseApiError(error, 'Ошибка входа');
+    const formBody = new URLSearchParams();
+    formBody.append('email', data.email);
+    formBody.append('password', data.password);
+
+    const response = await fetch('/api/v1/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: formBody.toString(),
+      credentials: 'include',
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw parseApiError(errorData, 'Ошибка авторизации');
     }
+    return null;
   },
+
+  /**
+   * Подтверждение email по токену из письма
+   * POST /api/v1/user-confirm?token=<JWT>
+   */
+  confirmEmailRequest: async (data: ConfirmEmailRequest): Promise<ConfirmEmailResponse> => {
+    const query = new URLSearchParams({ token: data.token }).toString();
+
+    const response = await fetch(`/api/v1/user-confirm?${query}`, {
+      method: 'POST',
+      credentials: 'include',
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw parseApiError(errorData, 'Ошибка подтверждения почты');
+    }
+    return null;
+  },
+
   /**
    * Обновление токена
    * POST /api/v1/refresh
    */
-
-  refreshTokenRequest: async (data: UpdateTokenType): Promise<null> => {
-    try {
-      const response = await apiWithInterceptors.post('/refresh', data);
-      return response.data;
-    } catch (error) {
-      throw parseApiError(error, 'Ошибка входа');
+  refreshTokenRequest: async (): Promise<null> => {
+    const response = await fetch('/api/v1/refresh', {
+      method: 'POST',
+      credentials: 'include',
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw parseApiError(errorData, 'Сессия истекла, войдите снова');
     }
+    return null;
   },
 
   /**
    * Выход из аккаунта
+   * POST /api/v1/logout
    */
-
   LogoutRequest: async (): Promise<LogoutResponse> => {
-    try {
-      const response = await apiWithInterceptors.post<LogoutResponse>('/logout', null);
-      return response.data;
-    } catch (error) {
-      throw parseApiError(error, 'Ошибка при выходе из аккаунта');
+    const response = await fetch('/api/v1/logout', {
+      method: 'POST',
+      credentials: 'include',
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw parseApiError(errorData, 'Ошибка при выходе из аккаунта');
     }
+    return null;
   },
+
   /**
    * Получение данных текущего пользователя
    * POST /api/v1/users/get-user
    */
-
   getUserDataRequest: async (): Promise<GetUserType> => {
-    try {
-      const response = await apiWithInterceptors.post<GetUserType>('/users/get-user', null);
-      return response.data;
-    } catch (error) {
-      throw parseApiError(error, 'Ошибка получения данных пользователя');
+    const response = await fetch('/api/v1/users/get-user', {
+      method: 'POST',
+      credentials: 'include',
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw parseApiError(errorData, 'Не удалось загрузить данные пользователя');
     }
+    return await response.json();
+  },
+
+  /**
+   * Запрос на восстановление пароля
+   * POST /api/v1/forgot-password
+   */
+  forgotPasswordRequest: async (data: ForgotPasswordRequest): Promise<null> => {
+    const formBody = new URLSearchParams();
+    formBody.append('email', data.email);
+
+    const response = await fetch('/api/v1/forgot-password', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: formBody.toString(),
+      credentials: 'include',
+      signal: AbortSignal.timeout(30000),
+    });
+
+    if (!response.ok) {
+      if (response.status === 404) {
+        throw new Error('Пользователь с такой почтой не найден');
+      }
+      const errorData = await response.json().catch(() => null);
+      throw parseApiError(errorData, 'Ошибка при отправке письма для сброса пароля');
+    }
+
+    return null;
+  },
+
+  /**
+   * Смена пароля (для авторизованного пользователя или по ?r_token=...)
+   * POST /api/v1/change-password
+   */
+  changePasswordRequest: async (data: ChangePasswordRequest): Promise<null> => {
+    const formBody = new URLSearchParams();
+    formBody.append('new_password', data.new_password);
+
+    const query = data.r_token ? `?${new URLSearchParams({ r_token: data.r_token }).toString()}` : '';
+
+    const response = await fetch(`/api/v1/change-password${query}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: formBody.toString(),
+      credentials: 'include',
+      signal: AbortSignal.timeout(30000),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw parseApiError(errorData, 'Ошибка при смене пароля');
+    }
+
+    // При успехе приходит 204 No Content; при ошибке валидации — 200 OK с status: "False"
+    if (response.status === 200) {
+      const result: ActionStatusResponse | null = await response.json().catch(() => null);
+      if (result?.status === 'False') {
+        throw parseApiError({ detail: result.message }, 'Некорректный пароль');
+      }
+    }
+
+    return null;
+  },
+
+  /**
+   * Смена email
+   * POST /api/v1/change-email
+   */
+  changeEmailRequest: async (data: ChangeEmailRequest): Promise<null> => {
+    const formBody = new URLSearchParams();
+    formBody.append('new_email', data.new_email);
+
+    const response = await fetch('/api/v1/change-email', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: formBody.toString(),
+      credentials: 'include',
+      signal: AbortSignal.timeout(30000),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw parseApiError(errorData, 'Ошибка при смене почты');
+    }
+
+    // При успехе приходит 204 No Content; при невалидном email — 200 OK с status: "False"
+    if (response.status === 200) {
+      const result: ActionStatusResponse | null = await response.json().catch(() => null);
+      if (result?.status === 'False') {
+        throw parseApiError({ detail: result.message }, 'Некорректный адрес электронной почты');
+      }
+    }
+
+    return null;
+  },
+
+  /**
+   * Удаление аккаунта
+   * DELETE /api/v1/delete-user
+   */
+  deleteUserRequest: async (): Promise<ActionStatusResponse> => {
+    const response = await fetch('/api/v1/delete-user', {
+      method: 'DELETE',
+      credentials: 'include',
+      signal: AbortSignal.timeout(30000),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw parseApiError(errorData, 'Не удалось удалить аккаунт');
+    }
+
+    return await response.json();
   },
 };

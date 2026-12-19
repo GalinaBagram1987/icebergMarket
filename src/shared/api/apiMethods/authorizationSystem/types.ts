@@ -105,6 +105,25 @@ export type FastApiErrorResponse = {
   detail?: string | FastApiValidationError[];
 };
 
+export type ForgotPasswordRequest = {
+  email: string;
+};
+
+export type ChangePasswordRequest = {
+  new_password: string;
+  r_token?: string; // Опционально: передаётся при сбросе по ссылке из письма
+};
+
+export type ChangeEmailRequest = {
+  new_email: string;
+};
+
+// Ответ для эндпоинтов, которые при ошибке валидации возвращают 200 OK с status: "False"
+export type ActionStatusResponse = {
+  status: 'True' | 'False';
+  message?: string;
+};
+
 // Словарь для технических кодов от бэкенда
 const ERROR_MESSAGES: Record<string, string> = {
   WEAK_PASSWORD: 'Пароль слишком ненадёжный',
@@ -118,21 +137,32 @@ const ERROR_MESSAGES: Record<string, string> = {
   NO_SUCH_USER: 'Пользователь не найден или не авторизован',
   'Token has expired!': 'Сессия истекла, обновите страницу или войдите снова',
   'Invalid signature!': 'Ошибка авторизации, войдите в аккаунт заново',
+  MAX_LEN_64: 'Пароль не должен превышать 64 символа',
+  'User not found!': 'Пользователь с такой почтой не найден',
 };
 
 export const parseApiError = (error: unknown, fallbackMessage = 'Произошла ошибка'): Error => {
+  let data: FastApiErrorResponse | undefined;
+
   if (axios.isAxiosError<FastApiErrorResponse>(error)) {
-    const detail = error.response?.data?.detail;
+    data = error.response?.data;
+  } else if (error && typeof error === 'object' && 'detail' in error) {
+    // Сюда попадает JSON, который вернул fetch (await res.json())
+    data = error as FastApiErrorResponse;
+  } else if (error instanceof Error) {
+    return error;
+  }
 
-    // Ошибки 400 и 401 (приходит строка или технический код)
-    if (typeof detail === 'string') {
-      return new Error(ERROR_MESSAGES[detail] || detail);
-    }
+  const detail = data?.detail;
 
-    // Ошибки валидации 422 (приходит массив объектов от Pydantic)
-    if (Array.isArray(detail) && detail[0]?.msg) {
-      return new Error(detail[0].msg);
-    }
+  // Ошибки 400 и 401 (приходит строка или технический код)
+  if (typeof detail === 'string') {
+    return new Error(ERROR_MESSAGES[detail] || detail);
+  }
+
+  // Ошибки валидации 422 (приходит массив объектов от Pydantic)
+  if (Array.isArray(detail) && detail[0]?.msg) {
+    return new Error(detail[0].msg);
   }
 
   return new Error(fallbackMessage);
