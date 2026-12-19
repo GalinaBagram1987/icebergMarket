@@ -8,29 +8,36 @@ export const authorizationApi = {
    * POST /api/v1/registration
    */
   registrationRequest: async (data: RegistrationRequestType): Promise<RegistrationResponseType> => {
-    const formBody = new URLSearchParams();
-    formBody.append('username', data.username);
-    formBody.append('password', data.password);
-    formBody.append('email', data.email);
-    formBody.append('role', String(data.role));
-    if (data.telephone) {
-      formBody.append('telephone', data.telephone);
-    }
+    // =========== Мок
+    await new Promise((resolve) => setTimeout(resolve, 600)); // Имитация задержки сети для проверки лоадера/блокировки формы
+    return {
+      message: 'Пожалуйста подтвердите вашу электронную почту, перейдя по отправленной ссылке',
+    };
 
-    const response = await fetch('/api/v1/registration', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-      body: formBody.toString(),
-      credentials: 'include',
-      signal: AbortSignal.timeout(30000),
-    });
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      throw parseApiError(errorData, 'Ошибка регистрации');
-    }
-    return await response.json().catch(() => ({}));
+    // =========== Реальный код
+    // const formBody = new URLSearchParams();
+    // formBody.append('username', data.username);
+    // formBody.append('password', data.password);
+    // formBody.append('email', data.email);
+    // formBody.append('role', String(data.role));
+    // if (data.telephone) {
+    //   formBody.append('telephone', data.telephone);
+    // }
+
+    // const response = await fetch('/api/v1/registration', {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/x-www-form-urlencoded',
+    //   },
+    //   body: formBody.toString(),
+    //   credentials: 'include',
+    //   signal: AbortSignal.timeout(30000),
+    // });
+    // if (!response.ok) {
+    //   const errorData = await response.json().catch(() => null);
+    //   throw parseApiError(errorData, 'Ошибка регистрации');
+    // }
+    // return await response.json().catch(() => ({}));
   },
 
   /**

@@ -1,0 +1,32 @@
+.button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--bg-dark);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-white);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  padding: 0;
+}
+
+.button:hover {
+  background-color: var(--bg-mainCatalog);
+  border-color: transparent;
+}
+
+.buttonText {
+  font-family: var(--font-main);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-black);
+  -webkit-text-stroke: 1px var(--bg-dark);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

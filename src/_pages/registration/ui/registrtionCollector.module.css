@@ -56,4 +56,33 @@
   justify-content: flex-start;
 
   font-family: var(--font-mono);
+
+  padding: 17px 26px 26px 25px;
+
+  box-sizing: border-box;
+}
+
+.closeBut {
+  align-self: flex-end;
+}
+
+.icon {
+  font-family: var(--font-mono);
+  line-height: 1.2;
+  color: var(--text-black);
+  font-weight: bold;
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+.textInfo {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--text-black);
+  font-weight: 400;
+}
+
+.mailWeight {
+  font-weight: bold;
 }

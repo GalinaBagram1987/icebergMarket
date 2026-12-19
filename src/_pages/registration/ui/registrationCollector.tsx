@@ -5,6 +5,8 @@ import { useState } from 'react';
 import { AutoTabs } from '@/features/autoTabs';
 import styles from './registrtionCollector.module.css';
 import { RegistrationForm } from './registrationForm';
+import { CloseButton } from '@/shared/ui/closeButton';
+import { cn } from '@/shared/lib';
 
 export const RegistrationCollector = () => {
   const t = useTranslations('icebergMarket');
@@ -24,12 +26,13 @@ export const RegistrationCollector = () => {
         {/*Правая карточка с подтверждением */}
         {submittedEmail && (
           <div className={styles.successWindow}>
-            <span>{t('registration.ok')}</span>
-            <span>
-              {t('registration.LinkSendOne')} <strong>{submittedEmail}</strong>
-            </span>
-            <span>{t('registration.LinkSendTwo')}</span>
-            <span>{t('registration.LinkSendThree')}</span>
+            <CloseButton onClose={() => setSubmittedEmail(null)} className={styles.closeBut} />
+            <span className={styles.icon}>{t('registration.ok')}</span>
+            <p className={styles.textInfo}>
+              {t('registration.LinkSendOne')} <strong className={cn(styles.mailWeight, styles.textInfo)}>{submittedEmail}</strong>
+            </p>
+            <p className={styles.textInfo}>{t('registration.LinkSendTwo')}</p>
+            <p className={styles.textInfo}>{t('registration.LinkSendThree')}</p>
           </div>
         )}
       </div>

@@ -10,7 +10,7 @@ import { RegistrationCollector } from '@/_pages/registration';
  */
 
 export const metadata: Metadata = {
-  title: 'Страница авторизации Айсберг Маркет',
+  title: 'Страница регистрации Айсберг Маркет',
   description: 'Страница авторизации Айсберг Маркет.',
 };
 
