@@ -1,4 +1,4 @@
-.styleCard {
+.card {
   width: 450px;
   height: 189px;
 
@@ -26,6 +26,34 @@
   padding: 46px 21px 70px 17px;
 }
 
-.m1 {
+.closeButton {
   align-self: flex-end;
+}
+
+.successMargin {
+  margin-bottom: 18px;
+}
+
+.buttonResert {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.closeButton {
+  width: 412px;
+  height: 33px;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--text-black);
+  background-color: var(--bg-orange-58);
+
+  cursor: pointer;
 }
