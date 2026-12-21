@@ -70,26 +70,26 @@ export const authorizationApi = {
    * POST /api/v1/user-confirm?token=<JWT>
    */
   confirmEmailRequest: async (data: ConfirmEmailRequest): Promise<ConfirmEmailResponse> => {
-    const query = new URLSearchParams({ token: data.token }).toString();
+    // const query = new URLSearchParams({ token: data.token }).toString();
 
-    const isServer = typeof window === 'undefined';
+    // const isServer = typeof window === 'undefined';
 
-    const baseUrl = isServer ? process.env.API_ORIGIN || 'https://testback.ru' : '';
-    const apiToken = isServer ? process.env.API_TOKEN : undefined;
+    // const baseUrl = isServer ? process.env.API_ORIGIN || 'https://testback.ru' : '';
+    // const apiToken = isServer ? process.env.API_TOKEN : undefined;
 
-    const response = await fetch(`${baseUrl}/api/v1/user-confirm?${query}`, {
-      method: 'POST',
-      headers: {
-        ...(apiToken && { 'X-API-Token': apiToken }),
-      },
-      ...(!isServer && { credentials: 'include' }),
-      ...(isServer && { cache: 'no-store' }),
-      signal: AbortSignal.timeout(30000),
-    });
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      throw parseApiError(errorData, 'Ошибка подтверждения почты');
-    }
+    // const response = await fetch(`${baseUrl}/api/v1/user-confirm?${query}`, {
+    //   method: 'POST',
+    //   headers: {
+    //     ...(apiToken && { 'X-API-Token': apiToken }),
+    //   },
+    //   ...(!isServer && { credentials: 'include' }),
+    //   ...(isServer && { cache: 'no-store' }),
+    //   signal: AbortSignal.timeout(30000),
+    // });
+    // if (!response.ok) {
+    //   const errorData = await response.json().catch(() => null);
+    //   throw parseApiError(errorData, 'Ошибка подтверждения почты');
+    // }
     return null;
   },
 

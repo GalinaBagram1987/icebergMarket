@@ -7,7 +7,7 @@ import styles from './registrtionCollector.module.css';
 import { RegistrationForm } from './registrationForm';
 import { CloseButton } from '@/shared/ui/closeButton';
 import { cn } from '@/shared/lib';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 export const RegistrationCollector = () => {
   const router = useRouter();
