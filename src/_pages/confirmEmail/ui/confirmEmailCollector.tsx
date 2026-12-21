@@ -33,7 +33,7 @@ export const ConfirmEmailCollector = ({ status }: ConfirmEmailCollectorProps) =>
   }, [status, router]);
 
   return (
-    <section className="containerContent">
+    <section className={styles.pageWrapper}>
       {status === 'success' && (
         <div className={cn(styles.card, styles.successPadding)}>
           <CloseButton className={styles.closeButton} onClose={() => router.push('./login')} />
@@ -44,7 +44,7 @@ export const ConfirmEmailCollector = ({ status }: ConfirmEmailCollectorProps) =>
 
       {status === 'error' && (
         <div className={cn(styles.card, styles.errorPadding)}>
-          <button type="button" onClick={() => router.push('/registration')} className={cn(styles.resertButton, styles.closeButton)}>
+          <button type="button" onClick={() => router.push('/registration')} className={styles.closeButton}>
             <span>✕</span>
           </button>
           <p>{t('registration.loginPasswordNo')}</p>
