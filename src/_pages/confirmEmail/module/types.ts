@@ -1,6 +1,4 @@
-export type ConfirmStatus = {
-  state: 'loading' | 'success' | 'error';
-};
+export type ConfirmStatus = 'success' | 'error';
 
 // export type ConfirmEmailRequest = {
 //   token: string;

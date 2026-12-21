@@ -18,8 +18,12 @@ export const RegistrationCollector = () => {
   useEffect(() => {
     const channel = new BroadcastChannel('auth_channel');
     channel.onmessage = (event) => {
-      if (event.data === 'email_confirmed') {
+      if (event.data?.type !== 'email_confirm_result') return;
+
+      if (event.data.status === 'success') {
         router.push('/login');
+      } else if (event.data.status === 'error') {
+        setSubmittedEmail(null);
       }
     };
     return () => channel.close();

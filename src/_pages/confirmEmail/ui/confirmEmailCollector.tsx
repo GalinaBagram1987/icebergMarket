@@ -1,17 +1,38 @@
-import { useState } from 'react';
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { useEffect, useState, useRef } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem';
-import type { ConfirmEmailRequest, ConfirmEmailResponse } from '@/shared/api/apiMethods/authorizationSystem';
+import type { ConfirmEmailRequest } from '@/shared/api/apiMethods/authorizationSystem';
 import type { ConfirmStatus } from '../module/types';
 import styles from './confirmEmailCollector.module.css';
+import { cn } from '@/shared/lib';
+import { CloseButton } from '@/shared/ui/closeButton';
 
-export const ConfirmEmailCollector = ({ token }: ConfirmEmailRequest): ConfirmEmailResponse => {
-  const [confirm, setConfirm] = useState<ConfirmStatus>('loading');
+type ConfirmEmailCollectorProps = {
+  status: ConfirmStatus;
+};
 
-  await authorizationApi.confirmEmailRequest({ token });
-  setStatus('success');
+export const ConfirmEmailCollector = ({ status }: ConfirmEmailCollectorProps) => {
+  const t = useTranslations('icebergMarket');
+  const router = useRouter();
 
-  const channel = new BroadcastChannel('auth_channel');
-  channel.postMessage('email_confirmed');
-  channel.close();
-  return <div></div>;
+  useEffect(() => {
+    if (!status) return;
+
+    const channel = new BroadcastChannel('auth_channel');
+    channel.postMessage({ type: 'email_confirm_result', status });
+    channel.close();
+
+    if (status !== 'success') return;
+
+    const timer = setTimeout(() => {
+      router.push('/login');
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [status, router]);
+
+  return <section className="containerContent">{status === 'success' && <div></div>}</section>;
 };

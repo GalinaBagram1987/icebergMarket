@@ -72,9 +72,18 @@ export const authorizationApi = {
   confirmEmailRequest: async (data: ConfirmEmailRequest): Promise<ConfirmEmailResponse> => {
     const query = new URLSearchParams({ token: data.token }).toString();
 
-    const response = await fetch(`/api/v1/user-confirm?${query}`, {
+    const isServer = typeof window === 'undefined';
+
+    const baseUrl = isServer ? process.env.API_ORIGIN || 'https://testback.ru' : '';
+    const apiToken = isServer ? process.env.API_TOKEN : undefined;
+
+    const response = await fetch(`${baseUrl}/api/v1/user-confirm?${query}`, {
       method: 'POST',
-      credentials: 'include',
+      headers: {
+        ...(apiToken && { 'X-API-Token': apiToken }),
+      },
+      ...(!isServer && { credentials: 'include' }),
+      ...(isServer && { cache: 'no-store' }),
       signal: AbortSignal.timeout(30000),
     });
     if (!response.ok) {

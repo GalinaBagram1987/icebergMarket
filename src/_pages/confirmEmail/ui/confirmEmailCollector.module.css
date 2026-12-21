@@ -1,0 +1,31 @@
+.styleCard {
+  width: 450px;
+  height: 189px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+
+  box-sizing: border-box;
+
+  background-color: var(--bg-white);
+  border-radius: var(--border-md);
+
+  font-family: var(--pt-mono);
+  font-size: 18px;
+  color: var(--text-black);
+  line-height: 1.2;
+}
+
+.successPadding {
+  padding: 17px 26px 70px 47px;
+}
+
+.errorPadding {
+  padding: 46px 21px 70px 17px;
+}
+
+.m1 {
+  align-self: flex-end;
+}
