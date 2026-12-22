@@ -1,6 +1,7 @@
 import type { RegistrationRequestType, RegistrationResponseType, LoginType, ConfirmEmailRequest, ConfirmEmailResponse, LogoutResponse, GetUserType } from './types';
 import type { ForgotPasswordRequest, ChangePasswordRequest, ChangeEmailRequest, ActionStatusResponse } from './types';
 import { parseApiError } from './types';
+import { authFetch } from '../../authFetch';
 
 export const authorizationApi = {
   /**
@@ -115,10 +116,8 @@ export const authorizationApi = {
    * POST /api/v1/logout
    */
   LogoutRequest: async (): Promise<LogoutResponse> => {
-    const response = await fetch('/api/v1/logout', {
+    const response = await authFetch('/api/v1/logout', {
       method: 'POST',
-      credentials: 'include',
-      signal: AbortSignal.timeout(30000),
     });
     if (!response.ok) {
       const errorData = await response.json().catch(() => null);
@@ -132,10 +131,8 @@ export const authorizationApi = {
    * POST /api/v1/users/get-user
    */
   getUserDataRequest: async (): Promise<GetUserType> => {
-    const response = await fetch('/api/v1/users/get-user', {
+    const response = await authFetch('/api/v1/users/get-user', {
       method: 'POST',
-      credentials: 'include',
-      signal: AbortSignal.timeout(30000),
     });
     if (!response.ok) {
       const errorData = await response.json().catch(() => null);
@@ -183,14 +180,12 @@ export const authorizationApi = {
 
     const query = data.r_token ? `?${new URLSearchParams({ r_token: data.r_token }).toString()}` : '';
 
-    const response = await fetch(`/api/v1/change-password${query}`, {
+    const response = await authFetch(`/api/v1/change-password${query}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
       },
       body: formBody.toString(),
-      credentials: 'include',
-      signal: AbortSignal.timeout(30000),
     });
 
     if (!response.ok) {
@@ -217,14 +212,12 @@ export const authorizationApi = {
     const formBody = new URLSearchParams();
     formBody.append('new_email', data.new_email);
 
-    const response = await fetch('/api/v1/change-email', {
+    const response = await authFetch('/api/v1/change-email', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
       },
       body: formBody.toString(),
-      credentials: 'include',
-      signal: AbortSignal.timeout(30000),
     });
 
     if (!response.ok) {
@@ -248,10 +241,8 @@ export const authorizationApi = {
    * DELETE /api/v1/delete-user
    */
   deleteUserRequest: async (): Promise<ActionStatusResponse> => {
-    const response = await fetch('/api/v1/delete-user', {
+    const response = await authFetch('/api/v1/delete-user', {
       method: 'DELETE',
-      credentials: 'include',
-      signal: AbortSignal.timeout(30000),
     });
 
     if (!response.ok) {
