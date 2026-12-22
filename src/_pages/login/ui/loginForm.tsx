@@ -10,7 +10,7 @@ import { cn } from '@/shared/lib';
 import { InputButton } from '@/shared/ui/inputButtonsUi';
 import styles from './loginForm.module.css';
 import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem/authorizationRequest';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 export const LoginForm = () => {
   const t = useTranslations('icebergMarket');
