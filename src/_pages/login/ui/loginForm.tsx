@@ -9,7 +9,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { cn } from '@/shared/lib';
 import { InputButton } from '@/shared/ui/inputButtonsUi';
 import styles from './loginForm.module.css';
-import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem/authorizationRequest';
+import { authorizationApi } from '@/shared/api/apiMethods/authorizationSystem';
+
 import { useRouter } from 'next/navigation';
 
 export const LoginForm = () => {
@@ -26,12 +27,14 @@ export const LoginForm = () => {
       email: '',
       password: '',
     },
-    mode: 'onBlur',
+    mode: 'onChange',
   });
 
   const onSubmit = async (data: LoginFormValues) => {
     try {
       await authorizationApi.loginRequest({ email: data.email, password: data.password });
+      router.push('/');
+      router.refresh();
     } catch (error) {
       if (error instanceof Error) {
         setError('root', { message: error.message });
