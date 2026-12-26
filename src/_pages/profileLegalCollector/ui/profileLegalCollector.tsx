@@ -1,5 +1,35 @@
-import styles from './profileLegalCollector.module';
+'use client';
+
+import { useState } from 'react';
+import { FiStar, FiList, FiMail, FiUser, FiBell } from 'react-icons/fi'; // Feather (тонкие линии)
+import styles from './profileLegalCollector.module.css';
+import { useTranslations } from 'next-intl';
+import type { TabItem } from '@/shared/ui/profileTabs';
+import { ProfileTabs } from '@/shared/ui/profileTabs';
 
 export const ProfileLegalCollector = () => {
-  return <div></div>;
+  const t = useTranslations('icebergMarket');
+
+  const [activeTab, setActiveTab] = useState('favorites');
+
+  const tabs: TabItem[] = [
+    { id: 'favorites', label: t('profileLegal.favorites'), icon: <FiStar size={18} /> },
+    { id: 'ads', label: t('profileLegal.myAds'), icon: <FiList size={18} /> },
+    { id: 'messages', label: t('profileLegal.messages'), icon: <FiMail size={18} /> },
+    { id: 'profile', label: t('profileLegal.profile'), icon: <FiUser size={18} /> },
+  ];
+
+  return (
+    <div className="containerContent">
+      <ProfileTabs tabs={tabs} activeId={activeTab} onChange={setActiveTab} className={styles.tabsMargin} />
+      {/*Избранное */}
+      {activeTab === 'favorites' && <div>Избранное</div>}
+      {/*Мои объявления*/}
+      {activeTab === 'ads' && <div>Мои объявления</div>}
+      {/*Сообщения */}
+      {activeTab === 'messages' && <div>Сообщения</div>}
+      {/*Профиль */}
+      {activeTab === 'profile' && <div>Профиль</div>}
+    </div>
+  );
 };

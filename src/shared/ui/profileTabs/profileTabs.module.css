@@ -1,0 +1,61 @@
+.btnWrapper {
+  width: 1050px;
+  height: 45px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.btn {
+  position: relative;
+  width: 258px;
+  height: 40px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 16px;
+
+  border: none;
+  border-bottom: 5px solid transparent;
+
+  background-color: var(--bg-btn-state);
+  cursor: pointer;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 5px;
+  background-color: transparent;
+}
+
+.btn:hover::after,
+.btnActive::after {
+  background-color: var(--accent-light);
+}
+
+.btn:hover,
+.btnActive:hover {
+  background-color: var(--bg-light);
+}
+
+.btnIcon {
+  height: 18px;
+  width: auto;
+  color: var(--text-main);
+}
+
+.btnText {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-main);
+}

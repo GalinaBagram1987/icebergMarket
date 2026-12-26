@@ -151,6 +151,12 @@
       "send": "Отправить",
       "ok": " ✓",
       "recoveryPasswordOk": "Пароль успешно изменен"
+    },
+    "profileLegal": {
+      "favorites": "Избранное",
+      "myAds": "Мои объявления",
+      "messages": "Сообщения",
+      "profile": "Профиль"
     }
   }
 }
