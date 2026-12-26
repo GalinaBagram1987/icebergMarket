@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FiStar, FiList, FiMail, FiUser, FiBell } from 'react-icons/fi'; // Feather (тонкие линии)
+import { FiStar, FiList, FiMail, FiUser } from 'react-icons/fi'; // Feather (тонкие линии)
 import styles from './profileLegalCollector.module.css';
 import { useTranslations } from 'next-intl';
 import type { TabItem } from '@/shared/ui/profileTabs';
