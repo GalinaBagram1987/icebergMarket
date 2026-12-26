@@ -1,0 +1,1 @@
+export { ProfileAdCard } from './profileAdCard';
