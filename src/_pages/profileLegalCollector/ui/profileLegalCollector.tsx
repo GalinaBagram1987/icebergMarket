@@ -6,6 +6,7 @@ import styles from './profileLegalCollector.module.css';
 import { useTranslations } from 'next-intl';
 import type { TabItem } from '@/shared/ui/profileTabs';
 import { ProfileTabs } from '@/shared/ui/profileTabs';
+import { FavoritTab } from './favoriteTab';
 
 export const ProfileLegalCollector = () => {
   const t = useTranslations('icebergMarket');
@@ -20,10 +21,10 @@ export const ProfileLegalCollector = () => {
   ];
 
   return (
-    <div className="containerContent">
-      <ProfileTabs tabs={tabs} activeId={activeTab} onChange={setActiveTab} className={styles.tabsMargin} />
+    <div className={styles.pageWrapper}>
+      <ProfileTabs tabs={tabs} activeId={activeTab} onChange={setActiveTab} />
       {/*Избранное */}
-      {activeTab === 'favorites' && <div>Избранное</div>}
+      {activeTab === 'favorites' && <FavoritTab />}
       {/*Мои объявления*/}
       {activeTab === 'ads' && <div>Мои объявления</div>}
       {/*Сообщения */}

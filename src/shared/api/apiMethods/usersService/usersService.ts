@@ -24,7 +24,7 @@ export const userServices = {
   // GET /api/v1/users/producers/{uid}
 
   legalUserDataRequest: async ({ uid }: PublicProducerRequest): Promise<PublicProducerResponse> => {
-    const response = await authFetch('/api/v1/users/producers/${encodeURIComponent(uid)}', {
+    const response = await fetch(`/api/v1/users/producers/${encodeURIComponent(uid)}`, {
       method: 'GET',
       credentials: 'include',
       signal: AbortSignal.timeout(30000),
@@ -41,7 +41,7 @@ export const userServices = {
   // POST /api/v1/users/change-userdata
 
   changeUserDataRequest: async (data: ChangeUserDataRequest): Promise<ChangeUserDataResponse> => {
-    const response = await authFetch('/api/v1/users/change-userdata', {
+    const response = await authFetch(`/api/v1/users/change-userdata`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -59,7 +59,7 @@ export const userServices = {
   // Запрос на смену аватара
   // POST /api/v1/users/change-avatar
 
-  angeAvatarRequest: async ({ avatar }: ChangeAvatarRequest): Promise<null> => {
+  changeAvatarRequest: async ({ avatar }: ChangeAvatarRequest): Promise<null> => {
     const formData = new FormData();
     formData.append('avatar', avatar);
 

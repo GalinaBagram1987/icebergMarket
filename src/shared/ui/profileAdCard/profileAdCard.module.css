@@ -1,9 +1,11 @@
 .postGrid {
   display: grid;
   grid-template-columns: 210px minmax(0, 1fr) 160px 40px;
+  grid-template-rows: 100%;
   align-items: start;
   column-gap: 24px;
 
+  flex-shrink: 0;
   width: 1010px;
   height: 155px;
 
@@ -12,6 +14,7 @@
   padding: 0px 30px 0px 0px;
 
   box-sizing: border-box;
+  border: 1px solid transparent;
 }
 
 .postGrid:hover {
@@ -21,10 +24,11 @@
 .postImg {
   display: block;
   box-sizing: border-box;
-  height: 155px;
+  height: 100%;
   width: auto;
+  max-width: 210px;
 
-  object-fit: contain;
+  /* object-fit: contain; */
   justify-self: center;
 }
 
@@ -126,5 +130,5 @@
 .favoriteBtn svg {
   width: 22px;
   height: 22px;
-  fill: currentColor;
+  color: var(--bg-star);
 }

@@ -1,8 +1,20 @@
-/*Стили основные*/
+/*Стили общие*/
 
-.tabsMargin {
-  margin: 30px 5px;
+.pageWrapper {
+  width: 1050px;
+  height: auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  margin: 30px 340px 242px 54px;
 }
+
+/* .tabsMargin {
+  margin: 30px 5px;
+} */
 
 /*Стили избранного*/
 .favoriteWrapper {
@@ -13,13 +25,15 @@
   border-radius: var(--radius-sm);
   overflow-y: scroll;
 
-  margin-bottom: 242px;
-
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 18px;
+
+  padding: 28px 17px 0 11px;
+
+  box-sizing: border-box;
 }
 
 .favoriteWrapper:hover {
