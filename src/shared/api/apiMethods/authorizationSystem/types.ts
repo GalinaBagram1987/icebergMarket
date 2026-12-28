@@ -103,6 +103,7 @@ export type FastApiValidationError = {
 
 export type FastApiErrorResponse = {
   detail?: string | FastApiValidationError[];
+  details?: string | FastApiValidationError[];
 };
 
 export type ForgotPasswordRequest = {
@@ -146,23 +147,23 @@ export const parseApiError = (error: unknown, fallbackMessage = 'Произош�
 
   if (axios.isAxiosError<FastApiErrorResponse>(error)) {
     data = error.response?.data;
-  } else if (error && typeof error === 'object' && 'detail' in error) {
+  } else if (error && typeof error === 'object' && ('detail' in error || 'details' in error)) {
     // Сюда попадает JSON, который вернул fetch (await res.json())
     data = error as FastApiErrorResponse;
   } else if (error instanceof Error) {
     return error;
   }
 
-  const detail = data?.detail;
+  const rawData = data?.detail || data?.details;
 
   // Ошибки 400 и 401 (приходит строка или технический код)
-  if (typeof detail === 'string') {
-    return new Error(ERROR_MESSAGES[detail] || detail);
+  if (typeof rawData === 'string') {
+    return new Error(ERROR_MESSAGES[rawData] || rawData);
   }
 
   // Ошибки валидации 422 (приходит массив объектов от Pydantic)
-  if (Array.isArray(detail) && detail[0]?.msg) {
-    return new Error(detail[0].msg);
+  if (Array.isArray(rawData) && rawData[0]?.msg) {
+    return new Error(rawData[0].msg);
   }
 
   return new Error(fallbackMessage);

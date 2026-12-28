@@ -100,7 +100,7 @@ export type ChangeUserDataRequest = Partial<{
   telephone: string;
   description: string;
   delivery_description: string;
-  address: string | UserAddress;
+  address: string;
 }>;
 
 /**

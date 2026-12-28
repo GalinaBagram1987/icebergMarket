@@ -3,6 +3,21 @@ import { parseApiError } from '../authorizationSystem/types';
 
 import type { GetUserResponse, PublicProducerRequest, PublicProducerResponse, ChangeUserDataRequest, ChangeUserDataResponse, ChangeAvatarRequest, SupportRequest } from './types';
 
+/**
+ * Отдельно выносим обработку ошибок
+ */
+
+export const errorHandler = async (response: Response, fallbackMessage: string): Promise<void> => {
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => null);
+    throw parseApiError(errorData, fallbackMessage);
+  }
+};
+
+/**
+ * Запросы к страницам пользовательских сервисов
+ */
+
 export const userServices = {
   // запрос для получения данных пользователя
   // GET /api/v1/users/get-user
@@ -11,12 +26,7 @@ export const userServices = {
     const response = await authFetch('/api/v1/users/get-user', {
       method: 'GET',
     });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      throw parseApiError(errorData, 'Не удалось загрузить профиль');
-    }
-
+    await errorHandler(response, 'Не удалось загрузить профиль');
     return await response.json();
   },
 
@@ -29,10 +39,8 @@ export const userServices = {
       credentials: 'include',
       signal: AbortSignal.timeout(30000),
     });
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      throw parseApiError(errorData, 'Не удалось загрузить профиль');
-    }
+
+    await errorHandler(response, 'Не удалось загрузить профиль');
 
     return await response.json();
   },
@@ -49,10 +57,7 @@ export const userServices = {
       body: JSON.stringify(data),
     });
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      throw parseApiError(errorData, 'Не удалось сохранить данные профиля');
-    }
+    await errorHandler(response, 'Не удалось сохранить данные профиля');
 
     return null;
   },
@@ -68,10 +73,7 @@ export const userServices = {
       body: formData,
     });
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      throw parseApiError(errorData, 'Не удалось обновить аватар');
-    }
+    await errorHandler(response, 'Не удалось обновить аватар');
 
     return null;
   },
@@ -80,21 +82,15 @@ export const userServices = {
   // POST /api/v1/users/support-request
 
   supportRequest: async ({ data }: SupportRequest): Promise<null> => {
-    const formBody = new URLSearchParams();
-    formBody.append('data', data);
+    const formData = new FormData();
+    formData.append('data', data);
 
     const response = await authFetch('/api/v1/users/support-request', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-      body: formBody.toString(),
+      body: formData,
     });
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      throw parseApiError(errorData, 'Не удалось отправить обращение в поддержку');
-    }
+    await errorHandler(response, 'Не удалось отправить обращение в поддержку');
 
     return null;
   },
