@@ -156,7 +156,9 @@
       "favorites": "Избранное",
       "myAds": "Мои объявления",
       "messages": "Сообщения",
-      "profile": "Профиль"
+      "profile": "Профиль",
+      "searchProfile": "Найти в профиле",
+      "tabsCount": "{count, plural, one {# предложение} few {# предложения} many {# предложений} other {# предложений}}"
     }
   }
 }

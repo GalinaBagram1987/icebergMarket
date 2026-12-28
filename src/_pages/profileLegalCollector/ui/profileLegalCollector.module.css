@@ -17,7 +17,7 @@
 } */
 
 /*Стили избранного*/
-.favoriteWrapper {
+.favoriteAndAdsWrapper {
   width: 100%;
   height: 577px;
   background-color: var(--bg-hover);
@@ -41,6 +41,20 @@
 }
 
 /*Стили моих объявлений*/
+
+.searchWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 73px;
+
+  padding: 17px 7px 8px 20px;
+
+  box-sizing: border-box;
+}
 
 /*Стили сообщений*/
 

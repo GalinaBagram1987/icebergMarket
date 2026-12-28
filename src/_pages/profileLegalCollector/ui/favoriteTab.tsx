@@ -18,7 +18,7 @@ export const FavoritTab = () => {
   };
 
   return (
-    <div className={styles.favoriteWrapper}>
+    <div className={styles.favoriteAndAdsWrapper}>
       {items.map((item) => (
         <ProfileAdCard key={item.id} {...item} isFavorite={true} onToggleFavorite={handleRemoveFavorite} />
       ))}
