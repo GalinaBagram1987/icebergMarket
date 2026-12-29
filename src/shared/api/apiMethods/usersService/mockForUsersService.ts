@@ -1,4 +1,5 @@
-import type { ProfileAdCardProps } from './profileAdCard';
+import type { ProfileAdCardProps } from '@/shared/ui/profileAdCard/profileAdCard';
+import type { IndividualUserType, ProviderUserType, PublicProducerResponse } from './types';
 
 export const MOCK_PROFILE_ADS: ProfileAdCardProps[] = [
   {
@@ -42,3 +43,51 @@ export const MOCK_PROFILE_ADS: ProfileAdCardProps[] = [
     imgLink: null,
   },
 ];
+
+export const MOCK_INDIVIDUAL_USER: IndividualUserType = {
+  id: 'user-1',
+  username: 'ivan_petrov',
+  email: 'ivan@example.com',
+  image: null,
+  date_created: '2026-01-15T10:00:00Z',
+  full_name: 'Иван Петров',
+  favourites: 'ad-1,ad-2',
+};
+
+export const MOCK_PROVIDER_USER: ProviderUserType = {
+  id: 'producer-1',
+  name: 'KUBERA.PARTS',
+  email: 'sales@kubera-parts.ru',
+  image: null,
+  date_created: '2025-11-20T08:30:00Z',
+  full_name: 'Алексей Смирнов',
+  telephone: '+7 (999) 123-45-67',
+  description: 'Контрактные и новые автозапчасти в наличии во Владивостоке.',
+  delivery_description: 'Доставка по городу и отправка ТК в день оплаты.',
+  address: {
+    city: 'Владивосток',
+    street: 'Светланская',
+    house: '10',
+  },
+  coordinates: [131.8855, 43.1155],
+  favourites: 'ad-2,ad-4',
+};
+
+export const MOCK_PUBLIC_PRODUCER: PublicProducerResponse = {
+  id: 'producer-1',
+  name: 'KUBERA.PARTS',
+  email: 'sales@kubera-parts.ru',
+  image: null,
+  date_created: '2025-11-20T08:30:00Z',
+  full_name: 'Алексей Смирнов',
+  telephone: '+7 (999) 123-45-67',
+  description: 'Контрактные и новые автозапчасти в наличии во Владивостоке.',
+  delivery_description: 'Доставка по городу и отправка ТК в день оплаты.',
+  address: {
+    city: 'Владивосток',
+    street: 'Светланская',
+    house: '10',
+  },
+  coordinates: [131.8855, 43.1155],
+  posts: MOCK_PROFILE_ADS.map((ad) => ad.id).join(','),
+};
