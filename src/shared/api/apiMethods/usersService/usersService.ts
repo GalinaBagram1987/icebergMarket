@@ -1,6 +1,5 @@
 import { authFetch } from '../../authFetch';
 import { parseApiError } from '../authorizationSystem/types';
-
 import type { GetUserResponse, PublicProducerRequest, PublicProducerResponse, ChangeUserDataRequest, ChangeUserDataResponse, ChangeAvatarRequest, SupportRequest } from './types';
 import { MOCK_PROVIDER_USER, MOCK_PUBLIC_PRODUCER } from './mockForUsersService';
 
