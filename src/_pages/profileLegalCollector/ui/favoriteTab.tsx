@@ -3,15 +3,19 @@
 import { useState } from 'react';
 import { ProfileAdCard } from '@/shared/ui/profileAdCard';
 import styles from './profileLegalCollector.module.css';
-import { MOCK_PROFILE_ADS } from '@/shared/ui/profileAdCard/mockProfileAds';
+import { MOCK_INDIVIDUAL_USER } from '@/shared/api/apiMethods/usersService/mockForUsersService';
+
+export type FavoritTabProps = {
+  ids: string[];
+};
 
 /**
  * Вкладка избранное
  * в личном кабинете юр лица
  */
 
-export const FavoritTab = () => {
-  const [items, setItems] = useState(MOCK_PROFILE_ADS);
+export const FavoritTab = ({ ids }: FavoritTabProps) => {
+  const [items, setItems] = useState(MOCK_INDIVIDUAL_USER);
 
   const handleRemoveFavorite = (id: string) => {
     setItems((prev) => prev.filter((item) => item.id !== id));

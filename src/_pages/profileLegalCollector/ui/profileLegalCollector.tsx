@@ -8,6 +8,7 @@ import type { TabItem } from '@/shared/ui/profileTabs';
 import { ProfileTabs } from '@/shared/ui/profileTabs';
 import { FavoritTab } from './favoriteTab';
 import type { ProfileLegalCollectorProps } from '../module/types';
+import { parsedIdsString } from '@/shared/lib';
 
 export const ProfileLegalCollector = ({ userData, pubProducerData }: ProfileLegalCollectorProps) => {
   const t = useTranslations('icebergMarket');
@@ -21,11 +22,17 @@ export const ProfileLegalCollector = ({ userData, pubProducerData }: ProfileLega
     { id: 'profile', label: t('profileLegal.profile'), icon: <FiUser size={18} /> },
   ];
 
+  const { favourites } = userData;
+  const { posts } = pubProducerData;
+
+  const IdsFavoriteArray = parsedIdsString(favourites);
+  const IdsPostsArray = parsedIdsString(posts);
+
   return (
     <div className={styles.pageWrapper}>
       <ProfileTabs tabs={tabs} activeId={activeTab} onChange={setActiveTab} />
       {/*Избранное */}
-      {activeTab === 'favorites' && <FavoritTab />}
+      {activeTab === 'favorites' && <FavoritTab ids={IdsFavoriteArray} />}
       {/*Мои объявления*/}
       {activeTab === 'ads' && <div>Мои объявления</div>}
       {/*Сообщения */}
