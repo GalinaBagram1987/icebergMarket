@@ -7,8 +7,9 @@ import { useTranslations } from 'next-intl';
 import type { TabItem } from '@/shared/ui/profileTabs';
 import { ProfileTabs } from '@/shared/ui/profileTabs';
 import { FavoritTab } from './favoriteTab';
+import type { ProfileLegalCollectorProps } from '../module/types';
 
-export const ProfileLegalCollector = () => {
+export const ProfileLegalCollector = ({ userData, pubProducerData }: ProfileLegalCollectorProps) => {
   const t = useTranslations('icebergMarket');
 
   const [activeTab, setActiveTab] = useState('favorites');

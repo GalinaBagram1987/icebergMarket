@@ -5,6 +5,8 @@ import { connection } from 'next/server';
 import type { Metadata } from 'next';
 import { userServices } from '@/shared/api/apiMethods/usersService/usersService';
 import { notFound } from 'next/navigation';
+import type { GetUserResponse, ProviderUserType } from '@/shared/api/apiMethods/usersService/types';
+import { promise } from 'zod';
 
 /* Тип для страницы личного кабинета юр лица
  * принимает uid
@@ -18,9 +20,18 @@ type ProfileLegalPageAppProps = {
 
 type MetadataProfileLegalProps = Pick<ProfileLegalPageAppProps, 'params'>;
 
-// Один вызов на весь рендер запроса (и для generateMetadata, и для контента)
+const isProviderUser = (user: GetUserResponse): user is ProviderUserType => {
+  return 'name' in user;
+};
+
+// Кэшируем Один вызов на весь рендер запроса (и для generateMetadata, и для контента)
 const getProducerProfile = cache(async (uid: string) => {
   return userServices.legalUserDataRequest({ uid });
+});
+
+// Кэшируем вызов с избранным
+const getCurrentUser = cache(async () => {
+  return userServices.getUserRequest();
 });
 
 /**
@@ -56,16 +67,15 @@ export const generateMetadata = async ({ params }: MetadataProfileLegalProps): P
 const ProfileLegalPageContent = async ({ params }: ProfileLegalPageAppProps) => {
   // живое соединение, чтобы Next.js сразу переключил роут в динамический режим
   await connection();
-  const resolvedParams = await params;
-  const { uid } = resolvedParams;
-  const t = await getTranslations('icebergMarket');
+  const { uid } = await params;
 
-  const producerData = await getProducerProfile(uid);
-  if (!producerData) {
+  const [producerData, userData] = await Promise.all([getProducerProfile(uid), getCurrentUser()]);
+
+  if (!producerData || !userData || !isProviderUser(userData)) {
     return notFound();
   }
 
-  return <ProfileLegalCollector producerData={producerData} t={t} />;
+  return <ProfileLegalCollector userData={userData} pubProducerData={producerData} />;
 };
 
 /**
