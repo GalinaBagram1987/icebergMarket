@@ -1,10 +1,16 @@
 import type { PostDetailResponse } from '../catalog';
+
+export type ProfilePostItem = PostDetailResponse & {
+  favorites?: boolean;
+};
+
 /**
  * Входящий тип для запроса постов
  */
 
 export type GetAdsByIdsRequest = {
   ids: string[];
+  favorites?: boolean;
 };
 
 /**
@@ -12,7 +18,7 @@ export type GetAdsByIdsRequest = {
  */
 
 export type GetAdsByIdsResponse = {
-  posts: PostDetailResponse[];
+  posts: ProfilePostItem[];
 };
 
 // export type PostDetailResponse = {
